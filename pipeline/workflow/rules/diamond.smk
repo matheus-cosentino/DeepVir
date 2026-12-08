@@ -174,14 +174,53 @@ rule diamond_blastx_reads:
     echo "[INFO] DB: $DB_PATH"
     echo "[INFO] Using Temporary Directory: $DIAMOND_TMP"
     
-    # Diamond supports a maximum of 2 query files in blastx mode, so we concatenate the inputs.
-    # To avoid issues with concatenated gzip streams (multiple members), we decompress them on the fly.
-    QUERY_FILE="$DIAMOND_TMP/{sample}_merged_queries.fastq"
-    if [[ "{input.r1}" == *.gz ]]; then
-        gzip -cd {input.r1} {input.r2} {input.extra} > "$QUERY_FILE"
-    else
-        cat {input.r1} {input.r2} {input.extra} > "$QUERY_FILE"
-    fi
+    # Diamond supports a maximum of 2 query files in blastx mode, so we merge inputs into a single FASTQ.
+    # Handle each file individually (fixes single-end where input.r1 is empty and input.extra is .gz),
+    # and sanitize 4-line FASTQ records to guard against truncated/corrupted records or missing EOF newlines.
+    QUERY_FILE="$DIAMOND_TMP/{wildcards.sample}_$$_merged_queries.fastq"
+    trap 'rm -f "$QUERY_FILE"' EXIT
+    : > "$QUERY_FILE"
+
+    for f in {input.r1} {input.r2} {input.extra}; do
+        [ -s "$f" ] || continue
+        echo "[INFO] Merging query file: $f"
+        if [[ "$f" == *.gz ]]; then
+            gzip -cd "$f"
+        else
+            cat "$f"
+        fi | awk -v fname="$f" '
+            BEGIN {{ state=0; dropped=0 }}
+            {{
+                sub(/\\r$/, "")
+                if (state == 0) {{
+                    if (substr($0, 1, 1) == "@") {{ h=$0; state=1 }}
+                    else {{ dropped++ }}
+                }} else if (state == 1) {{
+                    seq=$0; state=2
+                }} else if (state == 2) {{
+                    if (substr($0, 1, 1) == "+") {{ plus=$0; state=3 }}
+                    else {{
+                        dropped++
+                        if (substr($0, 1, 1) == "@") {{ h=$0; state=1 }} else {{ state=0 }}
+                    }}
+                }} else if (state == 3) {{
+                    if (length($0) == length(seq) && length(seq) > 0) {{
+                        print h
+                        print seq
+                        print plus
+                        print $0
+                    }} else {{
+                        dropped++
+                    }}
+                    state=0
+                }}
+            }}
+            END {{
+                if (state != 0) dropped++
+                if (dropped > 0) print "[WARNING] Skipped " dropped " malformed FASTQ line(s)/record(s) in " fname > "/dev/stderr"
+            }}
+        ' >> "$QUERY_FILE"
+    done
     
     diamond blastx \
       --query "$QUERY_FILE" \

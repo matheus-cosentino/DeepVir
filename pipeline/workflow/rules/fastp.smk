@@ -45,14 +45,24 @@ rule fastp_paired:
         FASTP
     shell:
         """
+        TMP_U1="{output.orphans}.u1.fastq"
+        TMP_U2="{output.orphans}.u2.fastq"
+        trap 'rm -f "$TMP_U1" "$TMP_U2"' EXIT
+        touch "$TMP_U1" "$TMP_U2"
+
         fastp \
-            --in1 {input.r1} --in2 {input.r2} --out1 {output.r1} --out2 {output.r2} --unpaired1 {output.orphans} --unpaired2 {output.orphans} \
+            --in1 {input.r1} --in2 {input.r2} \
+            --out1 {output.r1} --out2 {output.r2} \
+            --unpaired1 "$TMP_U1" --unpaired2 "$TMP_U2" \
             --html {output.html} \
             --json {output.json} \
             --thread {resources.threads} \
             --length_required {params.length_required} \
             --qualified_quality_phred {params.quality} --dedup \
             2> {log}
+
+        # Merge unpaired R1 and R2 into a single clean gzip stream (avoids fastp concurrent-write corruption)
+        cat "$TMP_U1" "$TMP_U2" | gzip -c > {output.orphans}
         """
 
 #if fail to make the paired reads cleanup, follown immediatelly to the fastp_unpaired rule
