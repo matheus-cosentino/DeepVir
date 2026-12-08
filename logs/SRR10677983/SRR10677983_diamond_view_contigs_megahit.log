@@ -1,0 +1,8 @@
+[INFO] Converting DAA to tabular format (outfmt 6)...
+[INFO] Input DAA: /mnt/d/DeepVir/results/SRR10677983/diamond_megahit/SRR10677983_diamond_blastx_contigs_megahit.daa
+diamond v2.1.13.167 (C) Max Planck Society for the Advancement of Science, Benjamin Buchfink, University of Tuebingen
+Documentation, support and updates available at http://www.diamondsearch.org
+Please cite: http://dx.doi.org/10.1038/s41592-021-01101-x Nature Methods (2021)
+
+#CPU threads: 2
+Loading subject IDs... Error: Invalid DAA file. DIAMOND run has probably not completed successfully.

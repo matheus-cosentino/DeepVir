@@ -1,0 +1,414 @@
+[PROFILE SAVED] Updated per-rule resources in /mnt/d/DeepVir/pipeline/profiles/local/config.yaml
+======================================================================
+ DeepVir Desktop GUI - 2026-10-29 18:43:07
+ Execution Mode: FULL WORKFLOW EXECUTION
+ Command: python3 DeepVir.py --input /mnt/d/DeepVir/data --output /mnt/d/DeepVir/results --temp-dir /tmp --profile local --jobs 2 --fastp-length 30 --fastp-quality 30 --host-filter --host-accession GCA_022682495.2 --reads-kraken --reads-diamond --darkmatter
+ Log File: /mnt/d/DeepVir/logs/deepvir_desktop_gui.log
+======================================================================
+
+[INFO] Checking Conda environment 'DeepVir'...
+       > Python Executor active (OS: Linux x86_64 | Mode: linux | Python 3.13.15)
+[INFO] Generating sample list (Python Executor)...
+[INFO] OK (1 unique samples: SRR10677983)
+[INFO] Initializing DeepVir Workflow...
+[INFO] Generating run overrides: /mnt/d/DeepVir/logs/run_overrides.yaml
+[INFO] A copy will be saved at: /mnt/d/DeepVir/logs/run_overrides_20261029_184308.yaml
+[INFO] Pipeline Backend   set to: /mnt/d/DeepVir/pipeline
+[INFO] Centralized Logs   set to: /mnt/d/DeepVir/logs
+[INFO] Snakemake workdir  set to: /tmp/mathcosen
+[INFO] Global TMPDIR      set to: /tmp/mathcosen
+[INFO] Shadow directory   set to: /tmp/mathcosen/deepvir_shadow/local
+[INFO] Conda prefix       set to: /tmp/mathcosen/deepvir_conda
+[INFO] Profile            set to: /mnt/d/DeepVir/pipeline/profiles/local
+[INFO] Snakefile          set to: /mnt/d/DeepVir/pipeline/workflow/Snakefile
+
+> Snakemake: Unlocking working directory...
+Using profile /mnt/d/DeepVir/pipeline/profiles/local for setting default command line arguments.
+Building DAG of jobs...
+Unlocked working directory.
+
+> Snakemake: Performing a dry-run...
+Using profile /mnt/d/DeepVir/pipeline/profiles/local for setting default command line arguments.
+host: BOOK-3C3M1K7AC7
+Building DAG of jobs...
+Conda environment /home/mathcosen/.cache/snakemake/snakemake/source-cache/runtime-cache/tmpm97y7rar/file/mnt/d/DeepVir/pipeline/workflow/envs/kraken2_biom.yaml will be created.
+Conda environment /home/mathcosen/.cache/snakemake/snakemake/source-cache/runtime-cache/tmpm97y7rar/file/mnt/d/DeepVir/pipeline/workflow/envs/host_filter.yaml will be created.
+Conda environment /home/mathcosen/.cache/snakemake/snakemake/source-cache/runtime-cache/tmpm97y7rar/file/mnt/d/DeepVir/pipeline/workflow/envs/r_rarefaction.yaml will be created.
+Conda environment /home/mathcosen/.cache/snakemake/snakemake/source-cache/runtime-cache/tmpm97y7rar/file/mnt/d/DeepVir/pipeline/workflow/envs/megan.yaml will be created.
+Job stats:
+job                             count
+----------------------------  -------
+all                                 1
+append_lineage                      2
+bwa_index_host                      1
+cd_hit                              1
+diamond_blastx_contigs              1
+diamond_blastx_reads                1
+diamond_view_contigs                1
+diamond_view_reads                  1
+dm_validate                         1
+download_host_genome                1
+fev2tsv_single                      1
+filter_contigs_diamond              1
+find_orfs                           1
+generate_darkmatter_stats           1
+generate_diamond_reads_stats        1
+generate_kraken2_reads_stats        1
+get_megan6_mapper                   1
+get_nohit_fasta                     1
+host_filter_paired                  1
+kraken2_reads_paired                1
+kraken_biom_merge_all               1
+kraken_biom_reads                   1
+kraken_rarefaction_plot             1
+krona_diamond_reads                 1
+krona_reads_kraken                  1
+map_accession_to_taxid              2
+multiqc_aggregate                   1
+multiqc_sample                      1
+palm_annot                          1
+reads_daa2info                      1
+reads_meganizer                     1
+report_summarize                    1
+spades                              1
+split_hits_by_taxid                 2
+total                              37
+
+
+[Thu Oct 29 18:43:44 2026]
+rule get_megan6_mapper:
+    output: /mnt/d/DeepVir/pipeline/resources/megan/megan-map-Feb2022-ue.db
+    log: /mnt/d/DeepVir/logs/workflow/megan6_download_mapper.log
+    jobid: 29
+    reason: Missing output files: /mnt/d/DeepVir/pipeline/resources/megan/megan-map-Feb2022-ue.db
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=1
+[Thu Oct 29 18:43:44 2026]
+rule download_host_genome:
+    output: /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna
+    log: /mnt/d/DeepVir/logs/download_host_genome_GCA_022682495.2.log
+    jobid: 3
+    reason: Missing output files: /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=4
+[Thu Oct 29 18:43:44 2026]
+rule bwa_index_host:
+    input: /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna
+    output: /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna.amb, /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna.ann, /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna.bwt, /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna.pac, /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna.sa
+    log: /mnt/d/DeepVir/logs/bwa_index_host_GCA_022682495.2.log
+    jobid: 4
+    reason: Missing output files: /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna.bwt, /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna.pac, /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna.sa, /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna.amb, /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna.ann; Input files updated by another job: /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna
+    resources: mem_mb=8000, mem_mib=7630, disk_mb=<TBD>, tmpdir=<TBD>, threads=4
+3 jobs have missing provenance/metadata so that it in part cannot be used to trigger re-runs.
+Rules with missing metadata: download_prot fastp_paired krona_update_taxonomy
+RuleException in rule host_filter_paired in file "/mnt/d/DeepVir/pipeline/workflow/rules/host_filter.smk", line 49:
+NameError: The name 'accession' is unknown in this context. Please make sure that you defined that variable. Also note that braces not used for variable access have to be escaped by repeating them, i.e. {{print $1}}, when formatting the following:
+
+        mkdir -p "{params.out_dir}" "{params.stats_dir}"
+
+        PE_BAM="{params.out_dir}/{wildcards.sample}_pe.bam"
+        ORPH_BAM="{params.out_dir}/{wildcards.sample}_orphans.bam"
+
+        bwa mem -t {resources.threads} "{input.genome}" "{input.r1}" "{input.r2}" 2> "{log}"             | samtools view -@ {resources.threads} -b -F 2304 -o "$PE_BAM" - 2>> "{log}"
+
+        PE_TOTAL=$(samtools view -@ {resources.threads} -c "$PE_BAM")
+        PE_HOST=$(samtools view -@ {resources.threads} -c -F 4 "$PE_BAM")
+
+        samtools fastq -@ {resources.threads} -f 12 -F 2304             -1 "{output.r1}" -2 "{output.r2}" -0 /dev/null -s /dev/null -n "$PE_BAM" 2>> "{log}"
+
+        PE_UNMAPPED_R1=$(samtools view -@ {resources.threads} -c -f 12 "$PE_BAM")
+        rm -f "$PE_BAM"
+
+        ORPH_TOTAL=0
+        ORPH_HOST=0
+        ORPH_UNMAPPED=0
+        if [ -s "{input.orphans}" ]; then
+            bwa mem -t {resources.threads} "{input.genome}" "{input.orphans}" 2>> "{log}"                 | samtools view -@ {resources.threads} -b -F 2304 -o "$ORPH_BAM" - 2>> "{log}"
+            ORPH_TOTAL=$(samtools view -@ {resources.threads} -c "$ORPH_BAM")
+            ORPH_HOST=$(samtools view -@ {resources.threads} -c -F 4 "$ORPH_BAM")
+            ORPH_UNMAPPED=$(samtools view -@ {resources.threads} -c -f 4 "$ORPH_BAM")
+            samtools fastq -@ {resources.threads} -f 4 -F 2304 "$ORPH_BAM" | gzip -c > "{output.orphans}" 2>> "{log}"
+            rm -f "$ORPH_BAM"
+        else
+            gzip -c /dev/null > "{output.orphans}"
+        fi
+
+        python3 - "{wildcards.sample}" "{params.accession}" "$PE_TOTAL" "$PE_HOST" "$PE_UNMAPPED_R1" "$ORPH_TOTAL" "$ORPH_HOST" "$ORPH_UNMAPPED" "{output.report}" "{output.tsv}" "{output.json}" << 'EOF'
+import json
+import sys
+
+sample = sys.argv[1]
+accession = sys.argv[2]
+pe_total = int(sys.argv[3])
+pe_host = int(sys.argv[4])
+pe_unmapped_reads = int(sys.argv[5])
+orph_total = int(sys.argv[6])
+orph_host = int(sys.argv[7])
+orph_unmapped = int(sys.argv[8])
+report_path = sys.argv[9]
+tsv_path = sys.argv[10]
+json_path = sys.argv[11]
+
+total_reads = pe_total + orph_total
+non_host_reads = pe_unmapped_reads + orph_unmapped
+host_reads = max(0, total_reads - non_host_reads)
+
+host_pct = (host_reads / total_reads * 100.0) if total_reads > 0 else 0.0
+non_host_pct = (non_host_reads / total_reads * 100.0) if total_reads > 0 else 0.0
+
+with open(report_path, "w") as rf:
+    rf.write("========================================================
+")
+    rf.write(f"DeepVir Host Genome Filtering Summary ({sample})
+")
+    rf.write("========================================================
+")
+    rf.write(f"Host Genome Accession : {accession}
+")
+    rf.write(f"Total Input Reads     : {total_reads}
+")
+    rf.write(f"Host-Associated Reads : {host_reads} ({host_pct:.2f}%)
+")
+    rf.write(f"Retained Non-Host     : {non_host_reads} ({non_host_pct:.2f}%)
+")
+    rf.write("--------------------------------------------------------
+")
+    rf.write(f"Paired Reads (Total)  : {pe_total}
+")
+    rf.write(f"Paired Reads Retained : {pe_unmapped_reads}
+")
+    rf.write(f"Orphan Reads (Total)  : {orph_total}
+")
+    rf.write(f"Orphan Reads Retained : {orph_unmapped}
+")
+    rf.write("========================================================
+")
+
+with open(tsv_path, "w") as tf:
+    tf.write("sample	host_accession	total_reads	host_reads	non_host_reads	host_percent	non_host_percent
+")
+    tf.write(f"{sample}	{accession}	{total_reads}	{host_reads}	{non_host_reads}	{host_pct:.2f}	{non_host_pct:.2f}
+")
+
+with open(json_path, "w") as jf:
+    json.dump({
+        "sample": sample,
+        "host_accession": accession,
+        "total_reads": total_reads,
+        "host_reads": host_reads,
+        "non_host_reads": non_host_reads,
+        "host_percent": round(host_pct, 2),
+        "non_host_percent": round(non_host_pct, 2)
+    }, jf, indent=4)
+EOF
+        
+---------------------------------------------------
+
+======================================================================
+ [ERROR] Execution failed (Exit code: 1)
+======================================================================
+[PROFILE SAVED] Updated per-rule resources in /mnt/d/DeepVir/pipeline/profiles/local/config.yaml
+======================================================================
+ DeepVir Desktop GUI - 2026-10-29 18:44:05
+ Execution Mode: FULL WORKFLOW EXECUTION
+ Command: python3 DeepVir.py --input /mnt/d/DeepVir/data --output /mnt/d/DeepVir/results --temp-dir /tmp --profile local --jobs 2 --fastp-length 30 --fastp-quality 30 --host-filter --host-accession GCA_022682495.2 --reads-kraken --reads-diamond --darkmatter
+ Log File: /mnt/d/DeepVir/logs/deepvir_desktop_gui.log
+======================================================================
+
+[INFO] Checking Conda environment 'DeepVir'...
+       > Python Executor active (OS: Linux x86_64 | Mode: linux | Python 3.13.15)
+[INFO] Generating sample list (Python Executor)...
+[INFO] OK (1 unique samples: SRR10677983)
+[INFO] Initializing DeepVir Workflow...
+[INFO] Generating run overrides: /mnt/d/DeepVir/logs/run_overrides.yaml
+[INFO] A copy will be saved at: /mnt/d/DeepVir/logs/run_overrides_20261029_184406.yaml
+[INFO] Pipeline Backend   set to: /mnt/d/DeepVir/pipeline
+[INFO] Centralized Logs   set to: /mnt/d/DeepVir/logs
+[INFO] Snakemake workdir  set to: /tmp/mathcosen
+[INFO] Global TMPDIR      set to: /tmp/mathcosen
+[INFO] Shadow directory   set to: /tmp/mathcosen/deepvir_shadow/local
+[INFO] Conda prefix       set to: /tmp/mathcosen/deepvir_conda
+[INFO] Profile            set to: /mnt/d/DeepVir/pipeline/profiles/local
+[INFO] Snakefile          set to: /mnt/d/DeepVir/pipeline/workflow/Snakefile
+
+> Snakemake: Unlocking working directory...
+Using profile /mnt/d/DeepVir/pipeline/profiles/local for setting default command line arguments.
+Building DAG of jobs...
+Unlocked working directory.
+
+> Snakemake: Performing a dry-run...
+Using profile /mnt/d/DeepVir/pipeline/profiles/local for setting default command line arguments.
+host: BOOK-3C3M1K7AC7
+Building DAG of jobs...
+Conda environment /home/mathcosen/.cache/snakemake/snakemake/source-cache/runtime-cache/tmpz3jbzp7l/file/mnt/d/DeepVir/pipeline/workflow/envs/r_rarefaction.yaml will be created.
+Conda environment /home/mathcosen/.cache/snakemake/snakemake/source-cache/runtime-cache/tmpz3jbzp7l/file/mnt/d/DeepVir/pipeline/workflow/envs/host_filter.yaml will be created.
+Conda environment /home/mathcosen/.cache/snakemake/snakemake/source-cache/runtime-cache/tmpz3jbzp7l/file/mnt/d/DeepVir/pipeline/workflow/envs/megan.yaml will be created.
+Conda environment /home/mathcosen/.cache/snakemake/snakemake/source-cache/runtime-cache/tmpz3jbzp7l/file/mnt/d/DeepVir/pipeline/workflow/envs/kraken2_biom.yaml will be created.
+Job stats:
+job                             count
+----------------------------  -------
+all                                 1
+append_lineage                      2
+bwa_index_host                      1
+cd_hit                              1
+diamond_blastx_contigs              1
+diamond_blastx_reads                1
+diamond_view_contigs                1
+diamond_view_reads                  1
+dm_validate                         1
+download_host_genome                1
+fev2tsv_single                      1
+filter_contigs_diamond              1
+find_orfs                           1
+generate_darkmatter_stats           1
+generate_diamond_reads_stats        1
+generate_kraken2_reads_stats        1
+get_megan6_mapper                   1
+get_nohit_fasta                     1
+host_filter_paired                  1
+kraken2_reads_paired                1
+kraken_biom_merge_all               1
+kraken_biom_reads                   1
+kraken_rarefaction_plot             1
+krona_diamond_reads                 1
+krona_reads_kraken                  1
+map_accession_to_taxid              2
+multiqc_aggregate                   1
+multiqc_sample                      1
+palm_annot                          1
+reads_daa2info                      1
+reads_meganizer                     1
+report_summarize                    1
+spades                              1
+split_hits_by_taxid                 2
+total                              37
+
+
+[Thu Oct 29 18:44:41 2026]
+rule get_megan6_mapper:
+    output: /mnt/d/DeepVir/pipeline/resources/megan/megan-map-Feb2022-ue.db
+    log: /mnt/d/DeepVir/logs/workflow/megan6_download_mapper.log
+    jobid: 29
+    reason: Missing output files: /mnt/d/DeepVir/pipeline/resources/megan/megan-map-Feb2022-ue.db
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=1
+[Thu Oct 29 18:44:41 2026]
+rule download_host_genome:
+    output: /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna
+    log: /mnt/d/DeepVir/logs/download_host_genome_GCA_022682495.2.log
+    jobid: 3
+    reason: Missing output files: /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=4
+[Thu Oct 29 18:44:41 2026]
+rule bwa_index_host:
+    input: /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna
+    output: /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna.amb, /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna.ann, /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna.bwt, /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna.pac, /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna.sa
+    log: /mnt/d/DeepVir/logs/bwa_index_host_GCA_022682495.2.log
+    jobid: 4
+    reason: Missing output files: /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna.amb, /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna.sa, /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna.pac, /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna.ann, /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna.bwt; Input files updated by another job: /mnt/d/DeepVir/pipeline/resources/host/GCA_022682495.2/GCA_022682495.2_genomic.fna
+    resources: mem_mb=8000, mem_mib=7630, disk_mb=<TBD>, tmpdir=<TBD>, threads=4
+3 jobs have missing provenance/metadata so that it in part cannot be used to trigger re-runs.
+Rules with missing metadata: download_prot fastp_paired krona_update_taxonomy
+RuleException in rule host_filter_paired in file "/mnt/d/DeepVir/pipeline/workflow/rules/host_filter.smk", line 49:
+NameError: The name 'accession' is unknown in this context. Please make sure that you defined that variable. Also note that braces not used for variable access have to be escaped by repeating them, i.e. {{print $1}}, when formatting the following:
+
+        mkdir -p "{params.out_dir}" "{params.stats_dir}"
+
+        PE_BAM="{params.out_dir}/{wildcards.sample}_pe.bam"
+        ORPH_BAM="{params.out_dir}/{wildcards.sample}_orphans.bam"
+
+        bwa mem -t {resources.threads} "{input.genome}" "{input.r1}" "{input.r2}" 2> "{log}"             | samtools view -@ {resources.threads} -b -F 2304 -o "$PE_BAM" - 2>> "{log}"
+
+        PE_TOTAL=$(samtools view -@ {resources.threads} -c "$PE_BAM")
+        PE_HOST=$(samtools view -@ {resources.threads} -c -F 4 "$PE_BAM")
+
+        samtools fastq -@ {resources.threads} -f 12 -F 2304             -1 "{output.r1}" -2 "{output.r2}" -0 /dev/null -s /dev/null -n "$PE_BAM" 2>> "{log}"
+
+        PE_UNMAPPED_R1=$(samtools view -@ {resources.threads} -c -f 12 "$PE_BAM")
+        rm -f "$PE_BAM"
+
+        ORPH_TOTAL=0
+        ORPH_HOST=0
+        ORPH_UNMAPPED=0
+        if [ -s "{input.orphans}" ]; then
+            bwa mem -t {resources.threads} "{input.genome}" "{input.orphans}" 2>> "{log}"                 | samtools view -@ {resources.threads} -b -F 2304 -o "$ORPH_BAM" - 2>> "{log}"
+            ORPH_TOTAL=$(samtools view -@ {resources.threads} -c "$ORPH_BAM")
+            ORPH_HOST=$(samtools view -@ {resources.threads} -c -F 4 "$ORPH_BAM")
+            ORPH_UNMAPPED=$(samtools view -@ {resources.threads} -c -f 4 "$ORPH_BAM")
+            samtools fastq -@ {resources.threads} -f 4 -F 2304 "$ORPH_BAM" | gzip -c > "{output.orphans}" 2>> "{log}"
+            rm -f "$ORPH_BAM"
+        else
+            gzip -c /dev/null > "{output.orphans}"
+        fi
+
+        python3 - "{wildcards.sample}" "{params.accession}" "$PE_TOTAL" "$PE_HOST" "$PE_UNMAPPED_R1" "$ORPH_TOTAL" "$ORPH_HOST" "$ORPH_UNMAPPED" "{output.report}" "{output.tsv}" "{output.json}" << 'EOF'
+import json
+import sys
+
+sample = sys.argv[1]
+accession = sys.argv[2]
+pe_total = int(sys.argv[3])
+pe_host = int(sys.argv[4])
+pe_unmapped_reads = int(sys.argv[5])
+orph_total = int(sys.argv[6])
+orph_host = int(sys.argv[7])
+orph_unmapped = int(sys.argv[8])
+report_path = sys.argv[9]
+tsv_path = sys.argv[10]
+json_path = sys.argv[11]
+
+total_reads = pe_total + orph_total
+non_host_reads = pe_unmapped_reads + orph_unmapped
+host_reads = max(0, total_reads - non_host_reads)
+
+host_pct = (host_reads / total_reads * 100.0) if total_reads > 0 else 0.0
+non_host_pct = (non_host_reads / total_reads * 100.0) if total_reads > 0 else 0.0
+
+with open(report_path, "w") as rf:
+    rf.write("========================================================
+")
+    rf.write(f"DeepVir Host Genome Filtering Summary ({sample})
+")
+    rf.write("========================================================
+")
+    rf.write(f"Host Genome Accession : {accession}
+")
+    rf.write(f"Total Input Reads     : {total_reads}
+")
+    rf.write(f"Host-Associated Reads : {host_reads} ({host_pct:.2f}%)
+")
+    rf.write(f"Retained Non-Host     : {non_host_reads} ({non_host_pct:.2f}%)
+")
+    rf.write("--------------------------------------------------------
+")
+    rf.write(f"Paired Reads (Total)  : {pe_total}
+")
+    rf.write(f"Paired Reads Retained : {pe_unmapped_reads}
+")
+    rf.write(f"Orphan Reads (Total)  : {orph_total}
+")
+    rf.write(f"Orphan Reads Retained : {orph_unmapped}
+")
+    rf.write("========================================================
+")
+
+with open(tsv_path, "w") as tf:
+    tf.write("sample	host_accession	total_reads	host_reads	non_host_reads	host_percent	non_host_percent
+")
+    tf.write(f"{sample}	{accession}	{total_reads}	{host_reads}	{non_host_reads}	{host_pct:.2f}	{non_host_pct:.2f}
+")
+
+with open(json_path, "w") as jf:
+    json.dump({
+        "sample": sample,
+        "host_accession": accession,
+        "total_reads": total_reads,
+        "host_reads": host_reads,
+        "non_host_reads": non_host_reads,
+        "host_percent": round(host_pct, 2),
+        "non_host_percent": round(non_host_pct, 2)
+    }, jf, indent=4)
+EOF
+        
+---------------------------------------------------
+
+======================================================================
+ [ERROR] Execution failed (Exit code: 1)
+======================================================================

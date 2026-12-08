@@ -1,0 +1,694 @@
+     version_check | MultiQC Version v1.35 now available!
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/disco_assembly_stats.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/disco_assembly_stats.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/disco_assembly_stats.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/disco_diamond_stats.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/disco_diamond_stats.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/disco_diamond_stats.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/disco_kraken2_stats.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/disco_kraken2_stats.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/disco_kraken2_stats.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/disco_darkmatter_stats.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/disco_darkmatter_stats.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/disco_darkmatter_stats.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/kraken-top-n-plot_Species-cnt.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Species-cnt.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/kraken-top-n-plot_Species-cnt.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/kraken-top-n-plot_Species-pct.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Species-pct.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/kraken-top-n-plot_Species-pct.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/kraken-top-n-plot_Genus-cnt.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Genus-cnt.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/kraken-top-n-plot_Genus-cnt.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/kraken-top-n-plot_Genus-pct.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Genus-pct.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/kraken-top-n-plot_Genus-pct.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/kraken-top-n-plot_Family-cnt.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Family-cnt.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/kraken-top-n-plot_Family-cnt.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/kraken-top-n-plot_Family-pct.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Family-pct.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/kraken-top-n-plot_Family-pct.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/kraken-top-n-plot_Order-cnt.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Order-cnt.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/kraken-top-n-plot_Order-cnt.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/kraken-top-n-plot_Order-pct.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Order-pct.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/kraken-top-n-plot_Order-pct.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/kraken-top-n-plot_Class-cnt.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Class-cnt.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/kraken-top-n-plot_Class-cnt.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/kraken-top-n-plot_Class-pct.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Class-pct.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/kraken-top-n-plot_Class-pct.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/kraken-top-n-plot_Phylum-cnt.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Phylum-cnt.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/kraken-top-n-plot_Phylum-cnt.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/kraken-top-n-plot_Phylum-pct.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Phylum-pct.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/kraken-top-n-plot_Phylum-pct.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/kraken-top-n-plot_Kingdom-cnt.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Kingdom-cnt.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/kraken-top-n-plot_Kingdom-cnt.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/kraken-top-n-plot_Kingdom-pct.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Kingdom-pct.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/kraken-top-n-plot_Kingdom-pct.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/kraken-top-n-plot_Domain-cnt.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Domain-cnt.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/kraken-top-n-plot_Domain-cnt.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/kraken-top-n-plot_Domain-pct.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Domain-pct.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/kraken-top-n-plot_Domain-pct.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/kraken-top-n-plot_Unclassified-cnt.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Unclassified-cnt.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/kraken-top-n-plot_Unclassified-cnt.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/kraken-top-n-plot_Unclassified-pct.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Unclassified-pct.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/kraken-top-n-plot_Unclassified-pct.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/fastp_filtered_reads_plot-cnt.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp_filtered_reads_plot-cnt.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/fastp_filtered_reads_plot-cnt.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/fastp_filtered_reads_plot-pct.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp_filtered_reads_plot-pct.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/fastp_filtered_reads_plot-pct.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/fastp-insert-size-plot.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-insert-size-plot.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/fastp-insert-size-plot.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/fastp-seq-quality-plot_Read_1_Before_filtering.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-quality-plot_Read_1_Before_filtering.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/fastp-seq-quality-plot_Read_1_Before_filtering.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/fastp-seq-quality-plot_Read_1_After_filtering.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-quality-plot_Read_1_After_filtering.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/fastp-seq-quality-plot_Read_1_After_filtering.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/fastp-seq-quality-plot_Read_2_Before_filtering.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-quality-plot_Read_2_Before_filtering.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/fastp-seq-quality-plot_Read_2_Before_filtering.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/fastp-seq-quality-plot_Read_2_After_filtering.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-quality-plot_Read_2_After_filtering.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/fastp-seq-quality-plot_Read_2_After_filtering.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/fastp-seq-content-gc-plot_Read_1_Before_filtering.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-content-gc-plot_Read_1_Before_filtering.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/fastp-seq-content-gc-plot_Read_1_Before_filtering.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/fastp-seq-content-gc-plot_Read_1_After_filtering.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-content-gc-plot_Read_1_After_filtering.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/fastp-seq-content-gc-plot_Read_1_After_filtering.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/fastp-seq-content-gc-plot_Read_2_Before_filtering.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-content-gc-plot_Read_2_Before_filtering.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/fastp-seq-content-gc-plot_Read_2_Before_filtering.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/fastp-seq-content-gc-plot_Read_2_After_filtering.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-content-gc-plot_Read_2_After_filtering.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/fastp-seq-content-gc-plot_Read_2_After_filtering.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/fastp-seq-content-n-plot_Read_1_Before_filtering.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-content-n-plot_Read_1_Before_filtering.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/fastp-seq-content-n-plot_Read_1_Before_filtering.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/fastp-seq-content-n-plot_Read_1_After_filtering.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-content-n-plot_Read_1_After_filtering.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/fastp-seq-content-n-plot_Read_1_After_filtering.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/fastp-seq-content-n-plot_Read_2_Before_filtering.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-content-n-plot_Read_2_Before_filtering.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/fastp-seq-content-n-plot_Read_2_Before_filtering.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/pdf/fastp-seq-content-n-plot_Read_2_After_filtering.pdf: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-content-n-plot_Read_2_After_filtering.png: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Error exporting plot to /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/svg/fastp-seq-content-n-plot_Read_2_After_filtering.svg: 
+Image export requires the Kaleido package, v1.0.0 or greater,
+which can be installed using pip:
+
+    $ pip install --upgrade "kaleido>=1"
+
+              plot | Some plot exports failed or produced empty files: 0/111 completed
+              plot | Some plot exports failed: 0/111 completed
+              plot | Failed to export the following PNG images: /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/disco_assembly_stats.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/disco_diamond_stats.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/disco_kraken2_stats.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/disco_darkmatter_stats.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Species-cnt.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Species-pct.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Genus-cnt.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Genus-pct.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Family-cnt.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Family-pct.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Order-cnt.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Order-pct.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Class-cnt.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Class-pct.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Phylum-cnt.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Phylum-pct.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Kingdom-cnt.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Kingdom-pct.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Domain-cnt.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Domain-pct.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Unclassified-cnt.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/kraken-top-n-plot_Unclassified-pct.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp_filtered_reads_plot-cnt.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp_filtered_reads_plot-pct.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-insert-size-plot.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-quality-plot_Read_1_Before_filtering.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-quality-plot_Read_1_After_filtering.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-quality-plot_Read_2_Before_filtering.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-quality-plot_Read_2_After_filtering.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-content-gc-plot_Read_1_Before_filtering.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-content-gc-plot_Read_1_After_filtering.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-content-gc-plot_Read_2_Before_filtering.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-content-gc-plot_Read_2_After_filtering.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-content-n-plot_Read_1_Before_filtering.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-content-n-plot_Read_1_After_filtering.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-content-n-plot_Read_2_Before_filtering.png, /tmp/mathcosen/tmpi4t6geyr/multiqc_plots/png/fastp-seq-content-n-plot_Read_2_After_filtering.png
+        mqc_colour | Error converting color '55,126,184' to RGB: input #55,126,184 is not in #RRGGBB format
+        mqc_colour | Error converting color '55,126,184' to RGB: input #55,126,184 is not in #RRGGBB format
+        mqc_colour | Error converting color '55,126,184' to RGB: input #55,126,184 is not in #RRGGBB format
+        mqc_colour | Error converting color '77,175,74' to RGB: input #77,175,74 is not in #RRGGBB format
+        mqc_colour | Error converting color '77,175,74' to RGB: input #77,175,74 is not in #RRGGBB format
+        mqc_colour | Error converting color '77,175,74' to RGB: input #77,175,74 is not in #RRGGBB format
+        mqc_colour | Error converting color '77,175,74' to RGB: input #77,175,74 is not in #RRGGBB format
+        mqc_colour | Error converting color '77,175,74' to RGB: input #77,175,74 is not in #RRGGBB format
+        mqc_colour | Error converting color '55,126,184' to RGB: input #55,126,184 is not in #RRGGBB format
+        mqc_colour | Error converting color '55,126,184' to RGB: input #55,126,184 is not in #RRGGBB format
+        mqc_colour | Error converting color '55,126,184' to RGB: input #55,126,184 is not in #RRGGBB format
+        mqc_colour | Error converting color '55,126,184' to RGB: input #55,126,184 is not in #RRGGBB format
+        mqc_colour | Error converting color '55,126,184' to RGB: input #55,126,184 is not in #RRGGBB format
+        mqc_colour | Error converting color '55,126,184' to RGB: input #55,126,184 is not in #RRGGBB format
+        mqc_colour | Error converting color '77,175,74' to RGB: input #77,175,74 is not in #RRGGBB format
+        mqc_colour | Error converting color '77,175,74' to RGB: input #77,175,74 is not in #RRGGBB format
+        mqc_colour | Error converting color '77,175,74' to RGB: input #77,175,74 is not in #RRGGBB format
+        mqc_colour | Error converting color '77,175,74' to RGB: input #77,175,74 is not in #RRGGBB format
+        mqc_colour | Error converting color '77,175,74' to RGB: input #77,175,74 is not in #RRGGBB format
+        mqc_colour | Error converting color '77,175,74' to RGB: input #77,175,74 is not in #RRGGBB format
+        mqc_colour | Error converting color '77,175,74' to RGB: input #77,175,74 is not in #RRGGBB format
+        mqc_colour | Error converting color '77,175,74' to RGB: input #77,175,74 is not in #RRGGBB format
+        mqc_colour | Error converting color '77,175,74' to RGB: input #77,175,74 is not in #RRGGBB format
+        mqc_colour | Error converting color '77,175,74' to RGB: input #77,175,74 is not in #RRGGBB format

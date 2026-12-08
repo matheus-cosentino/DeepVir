@@ -1,0 +1,3 @@
+[INFO] dm_validate started for SRR10677983 / megahit (minscore >= 75.0)
+[INFO] Filtered RdRp candidates by rdrp >= 75.0: 1/99 hits retained.
+[INFO] Done. 1 RdRp ORFs, 1 contigs extracted.

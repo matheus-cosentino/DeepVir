@@ -4,14 +4,16 @@ results/
 # Ignore raw data
 raw_data/
 
-# Ignore resources directory
-resources/database/
-resources/megan/
-resources/taxonomy/
-resources/krona/
-resources/rvdb/
-resources/diamond/
-resources/kraken2/
+# Ignore workflow resources databases
+pipeline/workflow/resources/database/
+pipeline/workflow/resources/megan/
+pipeline/workflow/resources/taxonomy/
+pipeline/workflow/resources/krona/
+pipeline/workflow/resources/rvdb/
+pipeline/workflow/resources/diamond/
+pipeline/workflow/resources/kraken2/
+pipeline/workflow/resources/basta_db/
+pipeline/workflow/resources/host/
 db/
 
 # Ignore data directory
@@ -31,7 +33,8 @@ paper/
 #slurm_scripts/crab_novavir.slurm
 
 # Python cache
-workflow/scripts/__pycache__/*
+pipeline/workflow/scripts/__pycache__/*
+**/__pycache__/
 *.pyc
 *.pyo
 *.pyd

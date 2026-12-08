@@ -1,0 +1,45 @@
+Read1 before filtering:
+total reads: 41243652
+total bases: 3134517552
+Q20 bases: 2964641030(94.5805%)
+Q30 bases: 2884198011(92.0141%)
+Q40 bases: 0(0%)
+
+Read2 before filtering:
+total reads: 41243652
+total bases: 3134517552
+Q20 bases: 2857576126(91.1648%)
+Q30 bases: 2782437789(88.7677%)
+Q40 bases: 0(0%)
+
+Read1 after filtering:
+total reads: 34087679
+total bases: 2585308028
+Q20 bases: 2470907134(95.575%)
+Q30 bases: 2409880194(93.2144%)
+Q40 bases: 0(0%)
+
+Read2 after filtering:
+total reads: 34087679
+total bases: 2585308028
+Q20 bases: 2452740639(94.8723%)
+Q30 bases: 2401789665(92.9015%)
+Q40 bases: 0(0%)
+
+Filtering result:
+reads passed filter: 75757946
+reads failed due to low quality: 6706172
+reads failed due to too many N: 23186
+reads failed due to too short: 0
+reads with adapter trimmed: 845290
+bases trimmed due to adapters: 11513726
+
+Duplication rate: 9.28712%
+
+Insert size peak (evaluated by paired-end reads): 121
+
+JSON report: /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_fastp_paired.json
+HTML report: /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_fastp_paired.html
+
+fastp --in1 /mnt/d/DeepVir/data/SRR10677983_1.fastq.gz --in2 /mnt/d/DeepVir/data/SRR10677983_2.fastq.gz --out1 /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_fastp_paired_1.fastq.gz --out2 /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_fastp_paired_2.fastq.gz --unpaired1 /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_fastp_paired_orphans.fastq.gz --unpaired2 /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_fastp_paired_orphans.fastq.gz --html /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_fastp_paired.html --json /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_fastp_paired.json --thread 1 --length_required 30 --qualified_quality_phred 30 --dedup 
+fastp v1.0.1, time used: 594 seconds

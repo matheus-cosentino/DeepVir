@@ -1,0 +1,6 @@
+Reading hits from /mnt/d/DeepVir/results/SRR10677983/diamond_megahit/SRR10677983_megahit_report.txt
+Found 665 unique accessions.
+Scanning /mnt/d/DeepVir/pipeline/resources/taxonomy/prot.accession2taxid.gz...
+Error reading taxonomy map: Error -3 while decompressing data: invalid block type
+Found 664 taxids.
+Done.

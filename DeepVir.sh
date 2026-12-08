@@ -23,9 +23,9 @@ red="\033[1;31m"
 ylo="\033[1;33m"   
 nc="\033[0m"       
 
-# Conda environment name (must match workflow/envs/DeepVir.yaml)
+# Conda environment name (must match pipeline/workflow/envs/DeepVir.yaml)
 ENV_NAME="DeepVir"
-ENV_FILE="workflow/envs/DeepVir.yaml"
+ENV_FILE="pipeline/workflow/envs/DeepVir.yaml"
 
 #####################
 # --- Functions --- #
@@ -124,7 +124,7 @@ help(){
                         separate from --temp-dir (default: same as --temp-dir)
    --update-env         Force 'mamba env update' even if the environment already exists.
                         By default the environment is only created if absent; use this
-                        flag when you have changed workflow/envs/DeepVir.yaml.
+                        flag when you have changed pipeline/workflow/envs/DeepVir.yaml.
  "
 }
 
@@ -178,8 +178,8 @@ manage_environment(){
     fi
 
     if [[ ! -f "$ENV_FILE" ]]; then
-         if [[ -f "workflow/envs/DeepVir.yaml" ]]; then
-            ENV_FILE="workflow/envs/DeepVir.yaml"
+         if [[ -f "pipeline/workflow/envs/DeepVir.yaml" ]]; then
+            ENV_FILE="pipeline/workflow/envs/DeepVir.yaml"
          else
             echo -e "${red}[ERROR]${nc} Environment file $ENV_FILE not found!"
             exit 1
@@ -216,14 +216,15 @@ manage_environment(){
 
 setup_resources(){
     # Base resources directory for the workflow
-    RES_DIR="$PROJECT_DIR/resources"
+    RES_DIR="$PROJECT_DIR/pipeline/workflow/resources"
+    mkdir -p "$RES_DIR"
 
     # --- 1. Diamond DB ---
     # Check if an external DB path was provided
     if [[ -n "$diamond_db" ]]; then
         # Check if the file or prefix exists (simple glob)
         if ls ${diamond_db}* 1> /dev/null 2>&1; then
-            echo -e "${blu}[INFO]${nc} Linking external Diamond DB files to resources/diamond/..."
+            echo -e "${blu}[INFO]${nc} Linking external Diamond DB files to pipeline/workflow/resources/diamond/..."
             
             mkdir -p "$RES_DIR/diamond"
             
@@ -240,17 +241,17 @@ setup_resources(){
     fi
 
     # --- 2. Kraken2 DB ---
-    # config.yaml must point to: "resources/kraken2/"
+    # config.yaml must point to: "pipeline/workflow/resources/kraken2"
     if [[ -n "$kraken2_db" ]]; then
         # Strip trailing slash if present
         kraken2_db=${kraken2_db%/}
 
         if [[ -d "$kraken2_db" ]]; then
-            echo -e "${blu}[INFO]${nc} Linking external Kraken2 DB to resources/kraken2/..."
+            echo -e "${blu}[INFO]${nc} Linking external Kraken2 DB to pipeline/workflow/resources/kraken2/..."
             
-            # Remove existing 'kraken2' directory or symlink inside resources
+            # Remove existing 'kraken2' directory or symlink inside pipeline/workflow/resources
             # Note: this replaces the local folder with a link to the external one
-            rm -rf "$RES_DIR/kraken2_db"
+            rm -rf "$RES_DIR/kraken2"
             
             # Create a symlink pointing to the entire external directory
             ln -sfn "$kraken2_db" "$RES_DIR/kraken2"
@@ -500,7 +501,7 @@ SHADOW_DIR="${temp_dir}/deepvir_shadow/${JOB_ID}"
 CONDA_DIR="${temp_dir}/deepvir_conda"
 mkdir -p "$SHADOW_DIR"
 mkdir -p "$CONDA_DIR"
-SNAKEFILE="$PROJECT_DIR/workflow/Snakefile"
+SNAKEFILE="$PROJECT_DIR/pipeline/workflow/Snakefile"
 
 echo -e "${blu}[INFO]${nc} Shadow directory  set to: ${ylo}$SHADOW_DIR${nc}"
 echo -e "${blu}[INFO]${nc} Tool temp dir     set to: ${ylo}$temp_dir${nc}"

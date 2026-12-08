@@ -8,7 +8,7 @@ All parameters are defined in `config/config.yaml`.
 ## Quick Start
 
 ```bash
-snakemake --configfile config/config.yaml --sdm conda --cores 8
+snakemake --snakefile pipeline/workflow/Snakefile --configfile config/config.yaml --sdm conda --cores 8
 ```
 
 ---
@@ -144,15 +144,16 @@ All database directories are defined under `resources:`. Paths are relative to t
 
 | Key | Default path | Description |
 |---|---|---|
-| `diamond` | `resources/diamond/` | DIAMOND database (NR or custom protein DB) |
-| `kraken2` | `resources/kraken2/` | Kraken2 database directory |
-| `taxonomy` | `resources/taxonomy/` | NCBI taxonomy files (`prot.accession2taxid`, `nodes.dmp`, `names.dmp`) |
-| `krona` | `resources/krona/taxonomy` | Krona taxonomy database |
-| `megan` | `resources/megan/` | MEGAN mapping files for LCA |
-| `palm_annot_dir` | `resources/palm_annot/` | PalmDB files for dark matter search |
-| `rvdb` | `resources/rvdb/` | RVDB HMM profiles (optional) |
-| `basta_db` | `resources/basta_db/` | BASTA LCA database (optional) |
-| `logo_dirs` | `resources/logo/` | Logo assets for HTML reports |
+| `diamond` | `pipeline/workflow/resources/diamond/` | DIAMOND database (NR or custom protein DB) |
+| `kraken2` | `pipeline/workflow/resources/kraken2/` | Kraken2 database directory |
+| `taxonomy` | `pipeline/workflow/resources/taxonomy/` | NCBI taxonomy files (`prot.accession2taxid`, `nodes.dmp`, `names.dmp`) |
+| `krona` | `pipeline/workflow/resources/krona/taxonomy` | Krona taxonomy database |
+| `megan` | `pipeline/workflow/resources/megan/` | MEGAN mapping files for LCA |
+| `rvdb` | `pipeline/workflow/resources/rvdb/` | RVDB HMM profiles (optional) |
+| `basta_db` | `pipeline/workflow/resources/basta_db/` | BASTA LCA database (optional) |
+| `logo_dirs` | `pipeline/workflow/resources/logo/` | Logo assets for HTML reports |
+
+> Note: PalmAnnot scripts and HMM databases are bundled inside `pipeline/workflow/scripts/palm_annot/`.
 
 ---
 
@@ -172,9 +173,10 @@ MySample01        # Local sample — must exist as data/MySample01_R1.fastq.gz
 For cluster execution, use a Snakemake profile. A SLURM profile is provided under `profiles/`:
 
 ```bash
-snakemake --configfile config/config.yaml \
+snakemake --snakefile pipeline/workflow/Snakefile \
+          --configfile config/config.yaml \
           --sdm conda \
-          --profile profiles/slurm \
+          --profile profiles/profile_slurm \
           --jobs 50
 ```
 

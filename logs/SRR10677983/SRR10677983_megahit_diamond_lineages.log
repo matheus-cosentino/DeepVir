@@ -1,0 +1,2 @@
+21:35:15.409 [33m[WARN][0m merged file not found: /mnt/d/DeepVir/pipeline/resources/taxonomy/merged.dmp, merged taxids will not be checked
+21:35:15.409 [33m[WARN][0m delnodes file not found: /mnt/d/DeepVir/pipeline/resources/taxonomy/delnodes.dmp, deleted taxids will not be checked

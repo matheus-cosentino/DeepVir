@@ -1,11 +1,11 @@
 # DeepVir: Reproducible Viral Discovery Pipeline
 
 [![Snakemake](https://img.shields.io/badge/snakemake-≥9.0.0-brightgreen.svg)](https://snakemake.readthedocs.io)
-[![Conda-Env](https://img.shields.io/badge/conda-env-green.svg)](workflow/envs/DeepVir.yaml)
+[![Conda-Env](https://img.shields.io/badge/conda-env-green.svg)](pipeline/workflow/envs/DeepVir.yaml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-yellow.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 <p align="center">
-  <img src="resources/logo/DeepVir_Logo.png" width="300" alt="DeepVir Logo">
+  <img src="pipeline/workflow/resources/logo/DeepVir_Logo.png" width="300" alt="DeepVir Logo">
 </p>
 
 > [!TIP]
@@ -72,7 +72,7 @@ Please see our **[Launching Tutorial (1st Time)](docs/launching_tutorial_1st_tim
 The `DeepVir.sh` script is responsible for managing the run, automatically downloading and creating the necessary Conda environments, as well as managing Conda versions for the pipeline to work.
 
 ### Reproducibility with Conda
-DeepVir uses Snakemake’s native Conda integration through `--use-conda`. This means that users do not need to manually install the required tools. The workflow automatically creates and uses the exact software environments defined in [workflow/envs](workflow/envs) for each analysis module, ensuring that results are reproducible across different machines and remain consistent even when system-wide software changes.
+DeepVir uses Snakemake’s native Conda integration through `--use-conda`. This means that users do not need to manually install the required tools. The workflow automatically creates and uses the exact software environments defined in [pipeline/workflow/envs](pipeline/workflow/envs) for each analysis module, ensuring that results are reproducible across different machines and remain consistent even when system-wide software changes.
 
 1.  **Clone the repository:**
 
@@ -151,6 +151,6 @@ MSc. Matheus Cosentino
 
 ---
 <div align="center">
-  <img src="resources/logo/LDDV.png" width="200" alt="LDDV Logo" style="display: inline-block; margin-left: 10px;">
-  <img src="resources/logo/index.png" width="200" alt="Transvhmi Logo" style="display: inline-block; margin-left: 10px;">
+  <img src="pipeline/workflow/resources/logo/LDDV.png" width="200" alt="LDDV Logo" style="display: inline-block; margin-left: 10px;">
+  <img src="pipeline/workflow/resources/logo/index.png" width="200" alt="Transvhmi Logo" style="display: inline-block; margin-left: 10px;">
 </div>

@@ -1,0 +1,15 @@
+[INFO] Converting DAA to tabular format (outfmt 6)...
+[INFO] Input DAA: /mnt/d/DeepVir/results/SRR10677983/diamond_megahit/SRR10677983_megahit_report.daa
+diamond v2.1.13.167 (C) Max Planck Society for the Advancement of Science, Benjamin Buchfink, University of Tuebingen
+Documentation, support and updates available at http://www.diamondsearch.org
+Please cite: http://dx.doi.org/10.1038/s41592-021-01101-x Nature Methods (2021)
+
+#CPU threads: 1
+Loading subject IDs...  [0.042s]
+Scoring parameters: (Matrix=blosum62 Lambda=0.267 K=0.041 Penalties=11/1)
+DB sequences = 4567
+DB sequences used = 665
+DB letters = 1397527
+#Target sequences to report alignments for: 25
+Generating output...  [0.066s]
+[INFO] Done. Output: /mnt/d/DeepVir/results/SRR10677983/diamond_megahit/SRR10677983_megahit_report.txt

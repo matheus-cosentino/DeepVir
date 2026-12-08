@@ -1,0 +1,32 @@
+2026-11-03 15:06:27 - MEGAHIT v1.2.9
+2026-11-03 15:06:27 - Using megahit_core with POPCNT and BMI2 support
+2026-11-03 15:06:27 - Convert reads to binary library
+2026-11-03 15:09:33 - b'INFO  sequence/io/sequence_lib.cpp  :   75 - Lib 0 (/mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_fastp_paired_1.fastq.gz,/mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_fastp_paired_2.fastq.gz): pe, 68175358 reads, 76 max length'
+2026-11-03 15:09:52 - b'INFO  sequence/io/sequence_lib.cpp  :   75 - Lib 1 (/mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_fastp_paired_orphans.fastq.gz): se, 2825109 reads, 76 max length'
+2026-11-03 15:09:52 - b'INFO  utils/utils.h                 :  152 - Real: 204.4690\tuser: 79.1803\tsys: 25.7761\tmaxrss: 289072'
+2026-11-03 15:09:52 - k-max reset to: 79 
+2026-11-03 15:09:52 - Start assembly. Number of CPU threads 6 
+2026-11-03 15:09:52 - k list: 21,29,39,59,79 
+2026-11-03 15:09:52 - Memory used: 14954906419
+2026-11-03 15:09:52 - Extract solid (k+1)-mers for k = 21 
+2026-11-03 15:41:17 - Build graph for k = 21 
+2026-11-03 15:45:44 - Assemble contigs from SdBG for k = 21
+2026-11-03 16:46:03 - Local assembly for k = 21
+2026-11-03 16:57:28 - Extract iterative edges from k = 21 to 29 
+2026-11-03 17:05:53 - Build graph for k = 29 
+2026-11-03 17:09:52 - Assemble contigs from SdBG for k = 29
+2026-11-03 17:24:30 - Local assembly for k = 29
+2026-11-03 18:40:16 - Extract iterative edges from k = 29 to 39 
+2026-11-03 18:41:53 - Build graph for k = 39 
+2026-11-03 18:44:06 - Assemble contigs from SdBG for k = 39
+2026-11-03 18:52:49 - Local assembly for k = 39
+2026-11-03 19:02:02 - Extract iterative edges from k = 39 to 59 
+2026-11-03 19:03:49 - Build graph for k = 59 
+2026-11-03 19:05:07 - Assemble contigs from SdBG for k = 59
+2026-11-03 22:37:44 - Local assembly for k = 59
+2026-11-03 22:46:06 - Extract iterative edges from k = 59 to 79 
+2026-11-03 22:46:11 - Build graph for k = 79 
+2026-11-03 22:47:04 - Assemble contigs from SdBG for k = 79
+2026-11-03 22:51:25 - Merging to output final contigs 
+2026-11-03 22:51:25 - 139952 contigs, total 115036042 bp, min 200 bp, max 30822 bp, avg 821 bp, N50 1340 bp
+2026-11-03 22:51:26 - ALL DONE. Time elapsed: 27898.990248 seconds 

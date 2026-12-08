@@ -1,0 +1,114 @@
+
+
+== Warning ==  output dir is not empty! Please, clean output directory before run.
+
+
+Command line: /home/mathcosen/.deepvir_conda/fe58a5459dd871d6672e83f5d48081d8_/bin/spades.py	--rnaviral	--threads	4	--memory	7	-1	/mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_fastp_paired_1.fastq.gz	-2	/mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_fastp_paired_2.fastq.gz	-s	/mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_fastp_paired_orphans.fastq.gz	-o	/mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto	--tmp-dir	/tmp/mathcosen	-k	auto	--only-assembler	
+
+System information:
+  SPAdes version: 3.15.2
+  Python version: 3.9.19
+  OS: Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+
+Output dir: /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto
+Mode: ONLY assembling (without read error correction)
+Debug mode is turned OFF
+
+Dataset parameters:
+  RNA virus assembly mode
+  Metagenomic mode
+  Reads:
+    Library number: 1, library type: paired-end
+      orientation: fr
+      left reads: ['/mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_fastp_paired_1.fastq.gz']
+      right reads: ['/mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_fastp_paired_2.fastq.gz']
+      interlaced reads: not specified
+      single reads: ['/mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_fastp_paired_orphans.fastq.gz']
+      merged reads: not specified
+Assembly parameters:
+  k: auto
+  Repeat resolution is enabled
+  Mismatch careful mode is turned OFF
+  MismatchCorrector will be SKIPPED
+  Coverage cutoff is turned OFF
+Other parameters:
+  Dir for temp files: /tmp/mathcosen
+  Threads: 4
+  Memory limit (in Gb): 7
+
+
+======= SPAdes pipeline started. Log can be found here: /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/spades.log
+
+/mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_fastp_paired_1.fastq.gz: max reads length: 76
+/mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_fastp_paired_2.fastq.gz: max reads length: 76
+/mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_fastp_paired_orphans.fastq.gz: max reads length: 76
+
+Reads length: 76
+
+K values to be used: [29, 37]
+
+===== Before start started. 
+
+
+===== Assembling started. 
+
+
+===== K29 started. 
+
+
+== Running: /home/mathcosen/.deepvir_conda/fe58a5459dd871d6672e83f5d48081d8_/bin/spades-core /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/K29/configs/config.info /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/K29/configs/mda_mode.info /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/K29/configs/meta_mode.info /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/K29/configs/rnaviral_mode.info
+
+  0:00:00.000     1M / 19M   INFO    General                 (main.cpp                  :  99)   Loaded config from /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/K29/configs/config.info
+  0:00:00.014     1M / 19M   INFO    General                 (main.cpp                  :  99)   Loaded config from /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/K29/configs/mda_mode.info
+  0:00:00.022     1M / 19M   INFO    General                 (main.cpp                  :  99)   Loaded config from /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/K29/configs/meta_mode.info
+  0:00:00.030     1M / 19M   INFO    General                 (main.cpp                  :  99)   Loaded config from /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/K29/configs/rnaviral_mode.info
+  0:00:00.038     1M / 19M   INFO    General                 (memory_limit.cpp          :  48)   Memory limit set to 7 Gb
+  0:00:00.051     1M / 19M   INFO    General                 (main.cpp                  : 107)   Starting SPAdes, built from N/A, git revision N/A
+  0:00:00.051     1M / 19M   INFO    General                 (main.cpp                  : 108)   Maximum k-mer length: 128
+  0:00:00.051     1M / 19M   INFO    General                 (main.cpp                  : 109)   Assembling dataset (/mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/dataset.info) with K=29
+  0:00:00.051     1M / 19M   INFO    General                 (main.cpp                  : 110)   Maximum # of threads to use (adjusted due to OMP capabilities): 4
+  0:00:00.051     1M / 19M   INFO    General                 (pipeline.cpp              : 212)   SPAdes started
+  0:00:00.051     1M / 19M   INFO    General                 (pipeline.cpp              : 225)   Starting from stage: read_conversion
+  0:00:00.051     1M / 19M   INFO    General                 (pipeline.cpp              : 231)   Two-step repeat resolution disabled
+  0:00:00.051     1M / 19M   INFO   GraphCore                (graph_core.hpp            : 672)   Graph created, vertex min_id: 3, edge min_id: 3
+  0:00:00.051     1M / 19M   INFO   GraphCore                (graph_core.hpp            : 673)   Vertex size: 48, edge size: 40
+  0:00:00.051     1M / 19M   INFO    General                 (edge_index.hpp            : 113)   Size of edge index entries: 12/8
+  0:00:00.051     1M / 19M   INFO   StageManager             (stage.cpp                 : 185)   STAGE == Binary Read Conversion (id: read_conversion)
+  0:00:00.094     1M / 19M   INFO    General                 (read_converter.cpp        :  72)   Converting reads to binary format for library #0 (takes a while)
+  0:00:00.094     1M / 19M   INFO    General                 (read_converter.cpp        :  73)   Converting paired reads
+  0:00:07.988    65M / 67M   INFO    General                 (binary_converter.cpp      :  96)   16384 reads processed
+  0:00:08.026    68M / 73M   INFO    General                 (binary_converter.cpp      :  96)   32768 reads processed
+  0:00:08.107    73M / 84M   INFO    General                 (binary_converter.cpp      :  96)   65536 reads processed
+  0:00:11.444    68M / 120M  INFO    General                 (binary_converter.cpp      :  96)   131072 reads processed
+  0:00:16.460    72M / 125M  INFO    General                 (binary_converter.cpp      :  96)   262144 reads processed
+  0:00:33.015    66M / 134M  INFO    General                 (binary_converter.cpp      :  96)   524288 reads processed
+  0:01:05.405    70M / 138M  INFO    General                 (binary_converter.cpp      :  96)   1048576 reads processed
+  0:02:07.310    78M / 142M  INFO    General                 (binary_converter.cpp      :  96)   2097152 reads processed
+  0:04:08.122    77M / 150M  INFO    General                 (binary_converter.cpp      :  96)   4194304 reads processed
+  0:08:02.941    76M / 158M  INFO    General                 (binary_converter.cpp      :  96)   8388608 reads processed
+  0:15:38.224    75M / 158M  INFO    General                 (binary_converter.cpp      :  96)   16777216 reads processed
+  0:31:40.647    71M / 158M  INFO    General                 (binary_converter.cpp      :  96)   33554432 reads processed
+  0:32:17.521    63M / 158M  INFO    General                 (binary_converter.cpp      : 111)   34087679 reads written
+  0:32:17.521    41M / 158M  INFO    General                 (read_converter.cpp        :  81)   Converting single reads
+  0:32:20.462    72M / 158M  INFO    General                 (binary_converter.cpp      :  96)   16384 reads processed
+  0:32:20.483    73M / 158M  INFO    General                 (binary_converter.cpp      :  96)   32768 reads processed
+  0:32:20.504    76M / 158M  INFO    General                 (binary_converter.cpp      :  96)   65536 reads processed
+  0:32:24.365    73M / 158M  INFO    General                 (binary_converter.cpp      :  96)   131072 reads processed
+  0:32:27.720    76M / 158M  INFO    General                 (binary_converter.cpp      :  96)   262144 reads processed
+  0:32:35.957    73M / 159M  INFO    General                 (binary_converter.cpp      :  96)   524288 reads processed
+  0:32:54.162    75M / 159M  INFO    General                 (binary_converter.cpp      :  96)   1048576 reads processed
+  0:33:47.849    78M / 159M  INFO    General                 (binary_converter.cpp      :  96)   2097152 reads processed
+  0:34:16.295    71M / 159M  INFO    General                 (binary_converter.cpp      : 111)   2825109 reads written
+  0:34:16.296    61M / 159M  INFO    General                 (read_converter.cpp        :  87)   Converting merged reads
+  0:34:16.318    71M / 159M  INFO    General                 (binary_converter.cpp      : 111)   0 reads written
+  0:34:16.437     1M / 159M  INFO   StageManager             (stage.cpp                 : 185)   STAGE == de Bruijn graph construction (id: construction)
+  0:34:16.599     1M / 159M  INFO    General                 (construction.cpp          : 153)   Max read length 76
+  0:34:16.599     1M / 159M  INFO    General                 (construction.cpp          : 159)   Average read length 75.8423
+  0:34:16.599     1M / 159M  INFO    General                 (stage.cpp                 : 117)   PROCEDURE == k+1-mer counting (id: construction:kpomer_counting)
+  0:34:16.599     1M / 159M  INFO    General                 (kmer_index_builder.hpp    : 243)   Splitting kmer instances into 40 files using 4 threads. This might take a while.
+  0:34:16.600     1M / 159M  INFO    General                 (file_limit.hpp            :  32)   Open file limit set to 10240
+  0:34:16.600     1M / 159M  INFO    General                 (kmer_splitter.hpp         :  93)   Memory available for splitting buffers: 0.583315 Gb
+  0:34:16.600     1M / 159M  INFO    General                 (kmer_splitter.hpp         : 101)   Using cell size of 1677721
+  0:34:35.323  2401M / 2401M INFO    General                 (kmer_splitters.hpp        : 125)   Processed 4325659 reads
+  0:35:45.038  2401M / 2401M INFO    General                 (kmer_splitters.hpp        : 125)   Processed 13399203 reads
+  0:37:31.921  2401M / 2401M INFO    General                 (kmer_splitters.hpp        : 125)   Processed 24545273 reads

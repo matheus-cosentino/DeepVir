@@ -1,0 +1,426 @@
+[1;34m[INFO][0m Checking Conda environment '[1;33mDeepVir[0m'...
+[1;34m[INFO][0m Using [1;33mmamba[0m for environment management.
+       > Environment found: [1;32mYes[0m
+[1;34m[INFO][0m Skipping update. Use [1;33m--update-env[0m to force it.
+[1;34m[INFO][0m Activating environment... [1;32mActive[0m
+[1;34m[INFO][0m Generating sample list...
+[1;33m[INFO][0m Appending SRA Accessions...
+ [1;32mOK (1 unique samples)[0m
+[1;34m[INFO][0m Initializing DeepVir Workflow...
+[1;34m[INFO][0m Generating run overrides: [1;33m/mnt/d/DeepVir/run_overrides.yaml[0m
+[1;34m[INFO][0m A copy will be saved at: [1;33m/mnt/d/DeepVir/results/run_overrides_20261022_152548.yaml[0m
+[1;34m[INFO][0m Snakemake workdir   set to: [1;33m/tmp/mathcosen[0m
+[1;34m[INFO][0m Global TMPDIR set to: [1;33m/tmp/mathcosen[0m
+[1;34m[INFO][0m Shadow directory  set to: [1;33m/tmp/mathcosen/deepvir_shadow/local[0m
+[1;34m[INFO][0m Tool temp dir     set to: [1;33m/tmp/mathcosen[0m
+[1;34m[INFO][0m Scratch workdir   set to: [1;33m/tmp/mathcosen[0m
+[1;34m[INFO][0m Profile           set to: [1;33m/mnt/d/DeepVir/profiles/local[0m
+[1;34m[INFO][0m Snakefile         set to: [1;33m/mnt/d/DeepVir/workflow/Snakefile[0m
+
+[1;32m> Snakemake: Unlocking working directory...[0m
+Using profile /mnt/d/DeepVir/profiles/local for setting default command line arguments.
+Building DAG of jobs...
+Unlocked working directory.
+
+[1;32m> Snakemake: Performing a dry-run...[0m
+Using profile /mnt/d/DeepVir/profiles/local for setting default command line arguments.
+host: BOOK-3C3M1K7AC7
+Building DAG of jobs...
+Conda environment /home/mathcosen/.cache/snakemake/snakemake/source-cache/runtime-cache/tmpdsv6oy52/file/mnt/d/DeepVir/workflow/envs/download.yaml will be created.
+Conda environment /home/mathcosen/.cache/snakemake/snakemake/source-cache/runtime-cache/tmpdsv6oy52/file/mnt/d/DeepVir/workflow/envs/multiqc.yaml will be created.
+Conda environment /home/mathcosen/.cache/snakemake/snakemake/source-cache/runtime-cache/tmpdsv6oy52/file/mnt/d/DeepVir/workflow/envs/palm_annot.yaml will be created.
+Conda environment /home/mathcosen/.cache/snakemake/snakemake/source-cache/runtime-cache/tmpdsv6oy52/file/mnt/d/DeepVir/workflow/envs/kraken2.yaml will be created.
+Conda environment /home/mathcosen/.cache/snakemake/snakemake/source-cache/runtime-cache/tmpdsv6oy52/file/mnt/d/DeepVir/workflow/envs/spades.yaml will be created.
+Conda environment /home/mathcosen/.cache/snakemake/snakemake/source-cache/runtime-cache/tmpdsv6oy52/file/mnt/d/DeepVir/workflow/envs/taxonkit.yaml will be created.
+Conda environment /home/mathcosen/.cache/snakemake/snakemake/source-cache/runtime-cache/tmpdsv6oy52/file/mnt/d/DeepVir/workflow/envs/krona.yaml will be created.
+Conda environment /home/mathcosen/.cache/snakemake/snakemake/source-cache/runtime-cache/tmpdsv6oy52/file/mnt/d/DeepVir/workflow/envs/DeepVir.yaml will be created.
+Conda environment /home/mathcosen/.cache/snakemake/snakemake/source-cache/runtime-cache/tmpdsv6oy52/file/mnt/d/DeepVir/workflow/envs/fastp.yaml will be created.
+Conda environment /home/mathcosen/.cache/snakemake/snakemake/source-cache/runtime-cache/tmpdsv6oy52/file/mnt/d/DeepVir/workflow/envs/report.yaml will be created.
+Conda environment /home/mathcosen/.cache/snakemake/snakemake/source-cache/runtime-cache/tmpdsv6oy52/file/mnt/d/DeepVir/workflow/envs/diamond.yaml will be created.
+Conda environment /home/mathcosen/.cache/snakemake/snakemake/source-cache/runtime-cache/tmpdsv6oy52/file/mnt/d/DeepVir/workflow/envs/kraken2_biom.yaml will be created.
+Job stats:
+job                          count
+-------------------------  -------
+all                              1
+append_lineage                   1
+cd_hit                           1
+diamond_blastx_contigs           1
+diamond_view_contigs             1
+dm_validate                      1
+fastp_paired                     1
+fev2tsv_single                   1
+filter_contigs_diamond           1
+find_orfs                        1
+generate_assembly_stats          1
+generate_darkmatter_stats        1
+generate_diamond_stats           1
+generate_kraken2_stats           1
+get_nohit_fasta                  1
+kraken2_contigs                  1
+kraken_biom_contig               1
+krona_diamond                    1
+krona_kraken2                    1
+krona_update_taxonomy            1
+map_accession_to_taxid           1
+multiqc_aggregate                1
+multiqc_sample                   1
+palm_annot                       1
+report_summarize                 1
+spades                           1
+split_hits_by_taxid              1
+total                           27
+
+
+[Thu Oct 22 15:26:03 2026]
+rule krona_update_taxonomy:
+    input: /mnt/d/DeepVir/resources/taxonomy/names.dmp, /mnt/d/DeepVir/resources/taxonomy/nodes.dmp, /mnt/d/DeepVir/resources/taxonomy/prot.accession2taxid.gz
+    output: /mnt/d/DeepVir/resources/krona/taxonomy/taxonomy.tab, /mnt/d/DeepVir/resources/krona/taxonomy/accession2taxid.sorted
+    log: /mnt/d/DeepVir/results/log/krona_update_taxonomy.log
+    jobid: 22
+    reason: Software environment definition has changed since last execution
+    resources: mem_mb=12000, mem_mib=11445, disk_mb=<TBD>, tmpdir=<TBD>, threads=6
+[Thu Oct 22 15:26:03 2026]
+rule fastp_paired:
+    input: /mnt/d/DeepVir/data/SRR10677983_1.fastq.gz, /mnt/d/DeepVir/data/SRR10677983_2.fastq.gz
+    output: /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_1.fastq.gz, /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_2.fastq.gz, /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_orphans.fastq.gz, /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_paired.html, /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_paired.json
+    log: /mnt/d/DeepVir/results/SRR10677983/log/SRR10677983_fastp_paired.log
+    jobid: 2
+    benchmark: /mnt/d/DeepVir/results/benchmarks/fastp_paired/SRR10677983.tsv
+    reason: Software environment definition has changed since last execution
+    wildcards: sample=SRR10677983
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=1
+[Thu Oct 22 15:26:03 2026]
+rule spades:
+    input: /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_1.fastq.gz, /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_2.fastq.gz, /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_orphans.fastq.gz
+    output: /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/contigs.fasta
+    log: /mnt/d/DeepVir/results/SRR10677983/log/kmer_auto_spades_assembly.log
+    jobid: 1
+    benchmark: /mnt/d/DeepVir/results/benchmarks/spades/SRR10677983_kauto.tsv
+    reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/contigs.fasta; Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_1.fastq.gz, /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_orphans.fastq.gz, /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_2.fastq.gz
+    wildcards: sample=SRR10677983, kmer_val=auto
+    resources: mem_mb=12000, mem_mib=11445, disk_mb=<TBD>, tmpdir=<TBD>, threads=6
+[Thu Oct 22 15:26:03 2026]
+rule kraken2_contigs:
+    input: /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/contigs.fasta
+    output: /mnt/d/DeepVir/results/SRR10677983/kraken2_spades_kauto/SRR10677983_spades_kauto_contig_report.txt, /mnt/d/DeepVir/results/SRR10677983/kraken2_spades_kauto/SRR10677983_spades_kauto_contig_output.txt
+    log: /mnt/d/DeepVir/results/SRR10677983/log/kraken2_contigs_spades_kauto_SRR10677983.log
+    jobid: 18
+    benchmark: /mnt/d/DeepVir/results/benchmarks/kraken2_contigs/SRR10677983_spades_kauto.tsv
+    reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/kraken2_spades_kauto/SRR10677983_spades_kauto_contig_output.txt, /mnt/d/DeepVir/results/SRR10677983/kraken2_spades_kauto/SRR10677983_spades_kauto_contig_report.txt; Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/contigs.fasta
+    wildcards: sample=SRR10677983, tool=spades_kauto
+    resources: mem_mb=12000, mem_mib=11445, disk_mb=<TBD>, tmpdir=<TBD>, threads=6
+[Thu Oct 22 15:26:03 2026]
+rule generate_assembly_stats:
+    input: /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/contigs.fasta
+    output: /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_assembly_stats.json, /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_assembly_stats.tsv
+    log: /mnt/d/DeepVir/results/SRR10677983/log/generate_assembly_stats_spades_kauto_SRR10677983.log
+    jobid: 24
+    reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_assembly_stats.tsv; Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/contigs.fasta
+    wildcards: sample=SRR10677983, tool=spades_kauto
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=1
+[Thu Oct 22 15:26:03 2026]
+rule filter_contigs_diamond:
+    input: /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/contigs.fasta
+    output: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_filtered_contigs.fasta
+    log: /mnt/d/DeepVir/results/SRR10677983/log/filter_contigs_spades_kauto_SRR10677983.log
+    jobid: 9
+    benchmark: /mnt/d/DeepVir/results/benchmarks/filter_contigs_diamond/SRR10677983_spades_kauto.tsv
+    reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_filtered_contigs.fasta; Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/contigs.fasta
+    wildcards: sample=SRR10677983, tool=spades_kauto
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=1
+[Thu Oct 22 15:26:03 2026]
+rule generate_kraken2_stats:
+    input: /mnt/d/DeepVir/results/SRR10677983/kraken2_spades_kauto/SRR10677983_spades_kauto_contig_report.txt
+    output: /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_kraken2_stats.json, /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_kraken2_stats.tsv
+    log: /mnt/d/DeepVir/results/SRR10677983/log/generate_kraken2_stats_spades_kauto_SRR10677983.log
+    jobid: 20
+    reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_kraken2_stats.tsv; Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/kraken2_spades_kauto/SRR10677983_spades_kauto_contig_report.txt
+    wildcards: sample=SRR10677983, tool=spades_kauto
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=1
+[Thu Oct 22 15:26:03 2026]
+rule krona_kraken2:
+    input: /mnt/d/DeepVir/results/SRR10677983/kraken2_spades_kauto/SRR10677983_spades_kauto_contig_output.txt
+    output: /mnt/d/DeepVir/results/SRR10677983/krona_spades_kauto/SRR10677983_spades_kauto_kraken2_krona.html
+    log: /mnt/d/DeepVir/results/SRR10677983/log/krona_kraken2_spades_kauto_SRR10677983.log
+    jobid: 19
+    reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/krona_spades_kauto/SRR10677983_spades_kauto_kraken2_krona.html; Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/kraken2_spades_kauto/SRR10677983_spades_kauto_contig_output.txt
+    wildcards: sample=SRR10677983, tool=spades_kauto
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=1
+[Thu Oct 22 15:26:03 2026]
+rule diamond_blastx_contigs:
+    input: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_filtered_contigs.fasta
+    output: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_report.daa
+    log: /mnt/d/DeepVir/results/SRR10677983/log/diamond_spades_kauto_SRR10677983.log
+    jobid: 8
+    benchmark: /mnt/d/DeepVir/results/benchmarks/diamond_blastx_contigs/SRR10677983_spades_kauto.tsv
+    reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_report.daa; Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_filtered_contigs.fasta
+    wildcards: sample=SRR10677983, tool=spades_kauto
+    resources: mem_mb=12000, mem_mib=11445, disk_mb=<TBD>, tmpdir=<TBD>, threads=6
+[Thu Oct 22 15:26:03 2026]
+rule kraken_biom_contig:
+    input: /mnt/d/DeepVir/results/SRR10677983/kraken2_spades_kauto/SRR10677983_spades_kauto_contig_report.txt
+    output: /mnt/d/DeepVir/results/SRR10677983/kraken2_spades_kauto/SRR10677983_spades_kauto_contig_biom.txt
+    log: /mnt/d/DeepVir/results/SRR10677983/log/kraken2_contigs_spades_kauto_SRR10677983_biom.log
+    jobid: 17
+    benchmark: /mnt/d/DeepVir/results/benchmarks/kraken_biom_contig/SRR10677983_spades_kauto.tsv
+    reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/kraken2_spades_kauto/SRR10677983_spades_kauto_contig_biom.txt; Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/kraken2_spades_kauto/SRR10677983_spades_kauto_contig_report.txt
+    wildcards: sample=SRR10677983, tool=spades_kauto
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=1
+Would remove temporary output /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_filtered_contigs.fasta
+
+[Thu Oct 22 15:26:03 2026]
+rule diamond_view_contigs:
+    input: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_report.daa
+    output: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_report.txt
+    log: /mnt/d/DeepVir/results/SRR10677983/log/diamond_view_spades_kauto_SRR10677983.log
+    jobid: 7
+    benchmark: /mnt/d/DeepVir/results/benchmarks/diamond_view_contigs/SRR10677983_spades_kauto.tsv
+    reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_report.txt; Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_report.daa
+    wildcards: sample=SRR10677983, tool=spades_kauto
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=1
+[Thu Oct 22 15:26:03 2026]
+rule map_accession_to_taxid:
+    input: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_report.txt, /mnt/d/DeepVir/resources/taxonomy/prot.accession2taxid.gz
+    output: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_hits_with_taxid.tmp
+    log: /mnt/d/DeepVir/results/SRR10677983/log/SRR10677983_spades_kauto_map_acc_prot.log
+    jobid: 6
+    benchmark: /mnt/d/DeepVir/results/benchmarks/map_accession_to_taxid/SRR10677983_spades_kauto.tsv
+    reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_hits_with_taxid.tmp; Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_report.txt
+    wildcards: sample=SRR10677983, tool=spades_kauto
+    resources: mem_mb=12000, mem_mib=11445, disk_mb=<TBD>, tmpdir=<TBD>, threads=6
+[Thu Oct 22 15:26:03 2026]
+rule generate_diamond_stats:
+    input: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_report.txt
+    output: /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_diamond_stats.json, /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_diamond_stats.tsv
+    log: /mnt/d/DeepVir/results/SRR10677983/log/generate_diamond_stats_spades_kauto_SRR10677983.log
+    jobid: 23
+    reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_diamond_stats.tsv; Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_report.txt
+    wildcards: sample=SRR10677983, tool=spades_kauto
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=1
+[Thu Oct 22 15:26:03 2026]
+rule krona_diamond:
+    input: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_hits_with_taxid.tmp, /mnt/d/DeepVir/resources/krona/taxonomy/taxonomy.tab
+    output: /mnt/d/DeepVir/results/SRR10677983/krona_spades_kauto/SRR10677983_spades_kauto_diamond_krona.html
+    log: /mnt/d/DeepVir/results/SRR10677983/log/krona_diamond_spades_kauto_SRR10677983.log
+    jobid: 21
+    reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/krona_spades_kauto/SRR10677983_spades_kauto_diamond_krona.html; Input files updated by another job: /mnt/d/DeepVir/resources/krona/taxonomy/taxonomy.tab, /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_hits_with_taxid.tmp
+    wildcards: sample=SRR10677983, tool=spades_kauto
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=1
+[Thu Oct 22 15:26:03 2026]
+rule split_hits_by_taxid:
+    input: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_hits_with_taxid.tmp
+    output: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_hits_with_header.tsv, /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_hits_no_lineage.temp
+    log: /mnt/d/DeepVir/results/SRR10677983/log/SRR10677983_spades_kauto_split_hits_by_taxid.log
+    jobid: 5
+    benchmark: /mnt/d/DeepVir/results/benchmarks/split_hits_by_taxid/SRR10677983_spades_kauto.tsv
+    reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_hits_with_header.tsv; Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_hits_with_taxid.tmp
+    wildcards: sample=SRR10677983, tool=spades_kauto
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=1
+Would remove temporary output /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_hits_no_lineage.temp
+
+[Thu Oct 22 15:26:03 2026]
+rule append_lineage:
+    input: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_hits_with_header.tsv
+    output: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_hits_with_lineage.tsv
+    log: /mnt/d/DeepVir/results/SRR10677983/log/SRR10677983_spades_kauto_diamond_lineages.log
+    jobid: 4
+    benchmark: /mnt/d/DeepVir/results/benchmarks/append_lineage/SRR10677983_spades_kauto.tsv
+    reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_hits_with_lineage.tsv; Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_hits_with_header.tsv
+    wildcards: sample=SRR10677983, tool=spades_kauto
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=1
+[Thu Oct 22 15:26:03 2026]
+rule get_nohit_fasta:
+    input: /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/contigs.fasta, /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_hits_with_lineage.tsv
+    output: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_spades_kauto_nohit.fasta
+    log: /mnt/d/DeepVir/results/SRR10677983/log/darkmatter_spades_kauto_SRR10677983_nohits.log
+    jobid: 15
+    benchmark: /mnt/d/DeepVir/results/benchmarks/get_nohit_fasta/SRR10677983_spades_kauto.tsv
+    reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_spades_kauto_nohit.fasta; Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_hits_with_lineage.tsv, /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/contigs.fasta
+    wildcards: sample=SRR10677983, tool=spades_kauto
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=1
+[Thu Oct 22 15:26:03 2026]
+rule generate_darkmatter_stats:
+    input: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_spades_kauto_nohit.fasta
+    output: /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_darkmatter_stats.json, /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_darkmatter_stats.tsv
+    log: /mnt/d/DeepVir/results/SRR10677983/log/generate_darkmatter_stats_spades_kauto_SRR10677983.log
+    jobid: 25
+    reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_darkmatter_stats.tsv; Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_spades_kauto_nohit.fasta
+    wildcards: sample=SRR10677983, tool=spades_kauto
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=1
+[Thu Oct 22 15:26:03 2026]
+rule find_orfs:
+    input: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_spades_kauto_nohit.fasta
+    output: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_ORFs.fasta.temp
+    log: /mnt/d/DeepVir/results/SRR10677983/log/darkmatter_spades_kauto_SRR10677983_orfs.log
+    jobid: 14
+    benchmark: /mnt/d/DeepVir/results/benchmarks/find_orfs/SRR10677983_spades_kauto.tsv
+    reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_ORFs.fasta.temp; Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_spades_kauto_nohit.fasta
+    wildcards: sample=SRR10677983, tool=spades_kauto
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=1
+[Thu Oct 22 15:26:03 2026]
+Job 27: Generate MultiQC report for sample: SRR10677983
+Reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/multiqc/multiqc_report.html; Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_kraken2_stats.tsv, /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_paired.json, /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_assembly_stats.tsv, /mnt/d/DeepVir/results/SRR10677983/kraken2_spades_kauto/SRR10677983_spades_kauto_contig_report.txt, /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_darkmatter_stats.tsv, /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_diamond_stats.tsv
+[Thu Oct 22 15:26:03 2026]
+rule cd_hit:
+    input: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_ORFs.fasta.temp
+    output: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_ORFs.fasta
+    log: /mnt/d/DeepVir/results/SRR10677983/log/darkmatter_spades_kauto_SRR10677983_cdhit.log
+    jobid: 13
+    benchmark: /mnt/d/DeepVir/results/benchmarks/cd_hit/SRR10677983_spades_kauto.tsv
+    reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_ORFs.fasta; Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_ORFs.fasta.temp
+    wildcards: sample=SRR10677983, tool=spades_kauto
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=1
+Would remove temporary output /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_ORFs.fasta.temp
+
+[Thu Oct 22 15:26:03 2026]
+rule palm_annot:
+    input: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_ORFs.fasta
+    output: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_RdRp.fev, /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_RdRp.fasta
+    log: /mnt/d/DeepVir/results/SRR10677983/log/darkmatter_spades_kauto_SRR10677983_palmannot.log
+    jobid: 12
+    benchmark: /mnt/d/DeepVir/results/benchmarks/palm_annot/SRR10677983_spades_kauto.tsv
+    reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_RdRp.fev; Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_ORFs.fasta
+    wildcards: sample=SRR10677983, tool=spades_kauto
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=1
+[Thu Oct 22 15:26:03 2026]
+rule fev2tsv_single:
+    input: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_RdRp.fev
+    output: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_RdRp.tsv
+    log: /mnt/d/DeepVir/results/SRR10677983/log/darkmatter_spades_kauto_SRR10677983_fev2tsv.log
+    jobid: 11
+    benchmark: /mnt/d/DeepVir/results/benchmarks/fev2tsv_single/SRR10677983_spades_kauto.tsv
+    reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_RdRp.tsv; Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_RdRp.fev
+    wildcards: sample=SRR10677983, tool=spades_kauto
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=1
+[Thu Oct 22 15:26:03 2026]
+rule report_summarize:
+    input: /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/contigs.fasta, /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_hits_with_lineage.tsv, /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_RdRp.tsv
+    output: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_Report_Diversity.html
+    log: /mnt/d/DeepVir/results/SRR10677983/log/SRR10677983_report_summarize_spades_kauto.log
+    jobid: 3
+    benchmark: /mnt/d/DeepVir/results/benchmarks/report_summarize/SRR10677983_spades_kauto.tsv
+    reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_Report_Diversity.html; Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_RdRp.tsv, /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_hits_with_lineage.tsv, /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/contigs.fasta
+    wildcards: sample=SRR10677983, tool=spades_kauto
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=1
+[Thu Oct 22 15:26:03 2026]
+rule dm_validate:
+    input: /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/contigs.fasta, /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_ORFs.fasta, /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_RdRp.tsv
+    output: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_RdRp_Orfs.fasta, /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_RdRp_contigs.fasta
+    log: /mnt/d/DeepVir/results/SRR10677983/log/SRR10677983_dm_validate_spades_kauto.log
+    jobid: 16
+    benchmark: /mnt/d/DeepVir/results/benchmarks/dm_validate/SRR10677983_spades_kauto.tsv
+    reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_RdRp_Orfs.fasta; Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_RdRp.tsv, /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_ORFs.fasta, /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/contigs.fasta
+    wildcards: sample=SRR10677983, tool=spades_kauto
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=1
+[Thu Oct 22 15:26:03 2026]
+Job 26: 
+        Generate a multiqc report in HTML format all samples
+        
+Reason: Missing output files: /mnt/d/DeepVir/results/multiqc_report.html; Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_paired.json, /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_RdRp_Orfs.fasta, /mnt/d/DeepVir/results/SRR10677983/krona_spades_kauto/SRR10677983_spades_kauto_kraken2_krona.html, /mnt/d/DeepVir/results/SRR10677983/kraken2_spades_kauto/SRR10677983_spades_kauto_contig_biom.txt, /mnt/d/DeepVir/results/SRR10677983/kraken2_spades_kauto/SRR10677983_spades_kauto_contig_report.txt, /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/contigs.fasta, /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_hits_with_lineage.tsv, /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_kraken2_stats.tsv, /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_Report_Diversity.html, /mnt/d/DeepVir/results/SRR10677983/krona_spades_kauto/SRR10677983_spades_kauto_diamond_krona.html, /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_darkmatter_stats.tsv, /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_assembly_stats.tsv, /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_diamond_stats.tsv
+[Thu Oct 22 15:26:03 2026]
+rule all:
+    input: /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/contigs.fasta, /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_Report_Diversity.html, /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_RdRp_Orfs.fasta, /mnt/d/DeepVir/results/SRR10677983/kraken2_spades_kauto/SRR10677983_spades_kauto_contig_biom.txt, /mnt/d/DeepVir/results/SRR10677983/krona_spades_kauto/SRR10677983_spades_kauto_kraken2_krona.html, /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_kraken2_stats.tsv, /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_hits_with_lineage.tsv, /mnt/d/DeepVir/results/SRR10677983/krona_spades_kauto/SRR10677983_spades_kauto_diamond_krona.html, /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_diamond_stats.tsv, /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_assembly_stats.tsv, /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_darkmatter_stats.tsv, /mnt/d/DeepVir/results/multiqc_report.html, /mnt/d/DeepVir/results/SRR10677983/multiqc/multiqc_report.html
+    jobid: 0
+    reason: Input files updated by another job: /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_RdRp_Orfs.fasta, /mnt/d/DeepVir/results/SRR10677983/krona_spades_kauto/SRR10677983_spades_kauto_kraken2_krona.html, /mnt/d/DeepVir/results/SRR10677983/kraken2_spades_kauto/SRR10677983_spades_kauto_contig_biom.txt, /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/contigs.fasta, /mnt/d/DeepVir/results/SRR10677983/multiqc/multiqc_report.html, /mnt/d/DeepVir/results/SRR10677983/diamond_spades_kauto/SRR10677983_spades_kauto_hits_with_lineage.tsv, /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_kraken2_stats.tsv, /mnt/d/DeepVir/results/SRR10677983/darkmatter_spades_kauto/SRR10677983_Report_Diversity.html, /mnt/d/DeepVir/results/multiqc_report.html, /mnt/d/DeepVir/results/SRR10677983/krona_spades_kauto/SRR10677983_spades_kauto_diamond_krona.html, /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_darkmatter_stats.tsv, /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_assembly_stats.tsv, /mnt/d/DeepVir/results/SRR10677983/stats/SRR10677983_spades_kauto_diamond_stats.tsv
+    resources: mem_mb=2000, mem_mib=1908, disk_mb=<TBD>, tmpdir=<TBD>, threads=1
+Job stats:
+job                          count
+-------------------------  -------
+all                              1
+append_lineage                   1
+cd_hit                           1
+diamond_blastx_contigs           1
+diamond_view_contigs             1
+dm_validate                      1
+fastp_paired                     1
+fev2tsv_single                   1
+filter_contigs_diamond           1
+find_orfs                        1
+generate_assembly_stats          1
+generate_darkmatter_stats        1
+generate_diamond_stats           1
+generate_kraken2_stats           1
+get_nohit_fasta                  1
+kraken2_contigs                  1
+kraken_biom_contig               1
+krona_diamond                    1
+krona_kraken2                    1
+krona_update_taxonomy            1
+map_accession_to_taxid           1
+multiqc_aggregate                1
+multiqc_sample                   1
+palm_annot                       1
+report_summarize                 1
+spades                           1
+split_hits_by_taxid              1
+total                           27
+
+Reasons:
+    (check individual jobs above for details)
+    input files updated by another job:
+        all, append_lineage, cd_hit, diamond_blastx_contigs, diamond_view_contigs, dm_validate, fev2tsv_single, filter_contigs_diamond, find_orfs, generate_assembly_stats, generate_darkmatter_stats, generate_diamond_stats, generate_kraken2_stats, get_nohit_fasta, kraken2_contigs, kraken_biom_contig, krona_diamond, krona_kraken2, map_accession_to_taxid, multiqc_aggregate, multiqc_sample, palm_annot, report_summarize, spades, split_hits_by_taxid
+    output files have to be generated:
+        append_lineage, cd_hit, diamond_blastx_contigs, diamond_view_contigs, dm_validate, fev2tsv_single, filter_contigs_diamond, find_orfs, generate_assembly_stats, generate_darkmatter_stats, generate_diamond_stats, generate_kraken2_stats, get_nohit_fasta, kraken2_contigs, kraken_biom_contig, krona_diamond, krona_kraken2, map_accession_to_taxid, multiqc_aggregate, multiqc_sample, palm_annot, report_summarize, spades, split_hits_by_taxid
+    software environment definition has changed since last execution:
+        fastp_paired, krona_update_taxonomy
+Some jobs were triggered by provenance information, see 'reason' section in the rule displays above.
+If you prefer that only modification time is used to determine whether a job shall be executed, use the command line option '--rerun-triggers mtime' (also see --help).
+If you are sure that a change for a certain output file (say, <outfile>) won't change the result (e.g. because you just changed the formatting of a script or environment definition), you can also wipe its metadata to skip such a trigger via 'snakemake --cleanup-metadata <outfile>'. 
+Rules with provenance triggered jobs: fastp_paired krona_update_taxonomy
+
+1 jobs have missing provenance/metadata so that it in part cannot be used to trigger re-runs.
+Rules with missing metadata: download_prot
+This was a dry-run (flag -n). The order of jobs does not reflect the order of execution.
+---------------------------------------------------
+
+[1;32m> Snakemake: Starting main execution...[0m
+Using profile /mnt/d/DeepVir/profiles/local for setting default command line arguments.
+Assuming unrestricted shared filesystem usage.
+host: BOOK-3C3M1K7AC7
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 8
+Rules claiming more threads will be scaled down.
+Job stats:
+job                          count
+-------------------------  -------
+all                              1
+append_lineage                   1
+cd_hit                           1
+diamond_blastx_contigs           1
+diamond_view_contigs             1
+dm_validate                      1
+fev2tsv_single                   1
+filter_contigs_diamond           1
+find_orfs                        1
+generate_assembly_stats          1
+generate_darkmatter_stats        1
+generate_diamond_stats           1
+generate_kraken2_stats           1
+get_nohit_fasta                  1
+kraken2_contigs                  1
+kraken_biom_contig               1
+krona_diamond                    1
+krona_kraken2                    1
+map_accession_to_taxid           1
+multiqc_aggregate                1
+multiqc_sample                   1
+palm_annot                       1
+report_summarize                 1
+spades                           1
+split_hits_by_taxid              1
+total                           25
+
+Select jobs to execute...
+Execute 1 jobs...
+
+[Thu Oct 22 15:26:07 2026]
+localrule spades:
+    input: /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_1.fastq.gz, /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_2.fastq.gz, /mnt/d/DeepVir/results/SRR10677983/fastp/SRR10677983_orphans.fastq.gz
+    output: /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/contigs.fasta
+    log: /mnt/d/DeepVir/results/SRR10677983/log/kmer_auto_spades_assembly.log
+    jobid: 1
+    benchmark: /mnt/d/DeepVir/results/benchmarks/spades/SRR10677983_kauto.tsv
+    reason: Missing output files: /mnt/d/DeepVir/results/SRR10677983/spades/kmer_auto/contigs.fasta
+    wildcards: sample=SRR10677983, kmer_val=auto
+    resources: mem_mb=12000, mem_mib=11445, disk_mb=6971, disk_mib=6649, tmpdir=/tmp/mathcosen, threads=6

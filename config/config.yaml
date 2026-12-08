@@ -81,26 +81,26 @@ envs:
 ### databases and resources for the workflow
 resources:
   megan:
-    - "resources/megan"
+    - "pipeline/workflow/resources/megan"
   diamond: 
   #diamond workflow used for the database
-   - "resources/diamond" 
+   - "pipeline/workflow/resources/diamond" 
   #kraken2 folder with all the files
   kraken2: 
-   - "resources/kraken2"
+   - "pipeline/workflow/resources/kraken2"
   # prot2taxid info
   taxonomy:
-   - "resources/taxonomy"
+   - "pipeline/workflow/resources/taxonomy"
   basta_db:
-    - "resources/basta_db"
+    - "pipeline/workflow/resources/basta_db"
   #logos
   logo_dirs: 
-    - "resources/logo/"
+    - "pipeline/workflow/resources/logo/"
  #krona db
   krona: 
-    - "resources/krona/taxonomy"
+    - "pipeline/workflow/resources/krona/taxonomy"
   rvdb:
-    - "resources/rvdb"
+    - "pipeline/workflow/resources/rvdb"
 
 ### Parameters for each tool used within the dataset ###
 

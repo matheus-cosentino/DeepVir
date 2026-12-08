@@ -164,20 +164,20 @@ graph TD;
 ## 📂 `config/`
 Contains global static (non-dynamic) workflow configurations.
 *   **`config.yaml`**: The core of technical options and refinements. It controls parameters such as K-mer sizes for SPAdes, E-value thresholds, Medaka base models, and fixed resources. Modifying it impacts rule execution details (unlike the general on/off toggles in the bash script).
+*   **`multiqc_config.yaml`**: Template and visual layout definitions applied in consolidating the quality report via MultiQC.
 
 ---
 
-## 📂 `workflow/`
-The core "engine" and "brain" of the pipeline. All conditional logic, dependency routing, and mathematical flow analysis reside here.
+## 📂 `pipeline/workflow/`
+The core "engine" and "brain" of the pipeline. All conditional logic, dependency routing, and mathematical flow analysis reside here, organized with one subfolder per file type.
 
 *   **`Snakefile`**: The *master* entry file for Snakemake. It imports the `functions.py` module, aggregates dataset metadata, and triggers the inclusion of all other small rule scripts, in addition to defining the main scope (`rule all`).
-*   **`multiqc_config.yaml`**: Template and visual layout definitions applied in consolidating the quality report via MultiQC.
 
-### 📁 `workflow/envs/`
+### 📁 `pipeline/workflow/envs/`
 Defines software capsules and reproducible dependencies, building small specific Conda environments for each step.
 *   *Examples*: Contains `yaml` files to isolate libraries for `spades`, `diamond`, `kraken2`, `palm_annot`, and R (`report`, `r_rarefaction`), ensuring no version conflicts.
 
-### 📁 `workflow/rules/`
+### 📁 `pipeline/workflow/rules/`
 Snakemake code fragments (`.smk`). They divide the massive project into organized sub-modules triggered according to the `Toggles` provided by the user.
 *   **`get_data.smk`**: Optimized SRA download via `fasterq-dump`.
 *   **`fastp.smk`**: Strict cleaning (QC) of library adapters.
@@ -186,18 +186,16 @@ Snakemake code fragments (`.smk`). They divide the massive project into organize
 *   **`darkmatter.smk` / `RVDB.smk`**: Active search for ORFs, structural evaluations, hidden pattern detection, and viral HMM alignments.
 *   **`reporting.smk` / `krona.smk`**: Consolidators. They merge raw tables to compose summaries for interactive multi-screen dashboards.
 
-### 📁 `workflow/scripts/`
+### 📁 `pipeline/workflow/scripts/`
 Hosts execution scripts triggered directly by Snakemake rules (under the `script:` tag).
 *   **`functions.py`**: The central Python parser. Interprets input nature, dynamically decides the dependency graph topology, and calculates expected output folder branching.
 *   **`dm_validate.py` / `palm_annot_run.py`**: Custom slicing, genetic clustering, and validation operations for "dark matter".
+*   **`palm_annot/`**: Bundled PalmAnnot scripts and *Hidden Markov Models* (HMM) trained to classify structural RdRp domains necessary in "dark matter".
 *   **`Report_Model.Rmd` / `generate_report.R`**: R processes responsible for elaborating the final interactive document (rich, statistical HTML) presented to the user at the end of the pipeline.
 
----
-
-## 📂 `resources/`
-Deposit directory for external dependencies, databases, or dynamic links and graphical assets.
-*   **`diamond/` / `taxonomy/`**: Anchor points to house/point to heavy search database files.
-*   **`palm_annot/`**: Houses the *Hidden Markov Models* (HMM) trained to classify structural RdRp domains necessary in "dark matter".
+### 📁 `pipeline/workflow/resources/`
+Deposit directory for external dependencies, databases, dynamic links, and graphical assets.
+*   **`diamond/` / `kraken2/` / `taxonomy/` / `krona/` / `megan/` / `rvdb/`**: Anchor points to house/point to heavy search database files.
 *   **`logo/`**: Base images structurally included for design in report renderings.
 
 ---
@@ -234,20 +232,20 @@ Abaixo está a documentação detalhada da estrutura de diretórios e arquivos d
 ## 📂 `config/`
 Contém as configurações globais estáticas (não dinâmicas) do fluxo de trabalho.
 *   **`config.yaml`**: O coração das opções e refinamentos técnicos. Controla parâmetros como o tamanho de K-mers para o SPAdes, limiares de E-value, modelos base do Medaka e recursos fixos. Modificá-lo impacta detalhes do funcionamento das regras (diferentemente dos *toggles* gerais de ligar/desligar do script bash).
+*   **`multiqc_config.yaml`**: Template e definições de layout visual aplicados na consolidação do relatório de qualidade via MultiQC.
 
 ---
 
-## 📂 `workflow/`
-O motor e "cérebro" principal do pipeline. Toda a lógica condicional, rotas de dependência e análise matemática do fluxo reside aqui.
+## 📂 `pipeline/workflow/`
+O motor e "cérebro" principal do pipeline. Toda a lógica condicional, rotas de dependência e análise matemática do fluxo reside aqui, organizado com uma subpasta por tipo de arquivo.
 
 *   **`Snakefile`**: Arquivo *mestre* de entrada do Snakemake. Importa o módulo `functions.py`, agrega os metadados do dataset e engatilha a inclusão de todos os outros pequenos scripts de regras, além de definir o escopo principal (`rule all`).
-*   **`multiqc_config.yaml`**: Template e definições de layout visual aplicados na consolidação do relatório de qualidade via MultiQC.
 
-### 📁 `workflow/envs/`
+### 📁 `pipeline/workflow/envs/`
 Define as cápsulas de softwares e dependências reproduzíveis, construindo pequenos ambientes Conda específicos para cada passo.
 *   *Exemplos*: Contém os `yaml` para isolar bibliotecas do `spades`, `diamond`, `kraken2`, `palm_annot`, e R (`report`, `r_rarefaction`), assegurando ausência de conflitos de versões.
 
-### 📁 `workflow/rules/`
+### 📁 `pipeline/workflow/rules/`
 Fragmentos de código Snakemake (`.smk`). Eles dividem todo o projeto massivo em sub-módulos organizados e acionados de acordo com os `Toggles` informados pelo usuário.
 *   **`get_data.smk`**: Download otimizado do SRA via `fasterq-dump`.
 *   **`fastp.smk`**: Limpeza estrita (QC) de adaptadores das bibliotecas.
@@ -256,18 +254,16 @@ Fragmentos de código Snakemake (`.smk`). Eles dividem todo o projeto massivo em
 *   **`darkmatter.smk` / `RVDB.smk`**: Busca ativa por ORFs, avaliações estruturais, detecção de padrões ocultos e alinhamentos HMM virais.
 *   **`reporting.smk` / `krona.smk`**: Consolidadores. Juntam tabelas cruas para compor resumos para painéis multi-telas interativos.
 
-### 📁 `workflow/scripts/`
+### 📁 `pipeline/workflow/scripts/`
 Alojamento dos scripts de execução acionados diretamente pelas regras do Snakemake (sob a tag `script:`).
 *   **`functions.py`**: O parser central em Python. Interpreta a natureza dos inputs, decide dinamicamente a topologia do grafo de dependências e calcula as ramificações de pastas esperadas no output.
 *   **`dm_validate.py` / `palm_annot_run.py`**: Operações de retalho, agrupamentos genéticos e validações customizadas do "dark matter".
+*   **`palm_annot/`**: Abriga os scripts e *Modelos Ocultos de Markov* (HMM) do PalmAnnot treinados para classificar domínios RdRp estruturais necessários no "dark matter".
 *   **`Report_Model.Rmd` / `generate_report.R`**: Processos em R responsáveis pela elaboração final do documento interativo (HTML rico e estatístico) apresentado ao final do pipeline ao usuário.
 
----
-
-## 📂 `resources/`
-Diretório de depósito para dependências externas, banco de dados ou links dinâmicos e ativos gráficos.
-*   **`diamond/` / `taxonomy/`**: Pontos de ancoragem para abrigar/apontar os arquivos pesados de bancos de dados da busca.
-*   **`palm_annot/`**: Abriga os *Modelos Ocultos de Markov* (HMM) treinados para classificar domínios RdRp estruturais necessários no "dark matter".
+### 📁 `pipeline/workflow/resources/`
+Diretório de depósito para dependências externas, bancos de dados, links dinâmicos e ativos gráficos.
+*   **`diamond/` / `kraken2/` / `taxonomy/` / `krona/` / `megan/` / `rvdb/`**: Pontos de ancoragem para abrigar/apontar os arquivos pesados de bancos de dados da busca.
 *   **`logo/`**: Imagens base incluídas estruturalmente para design nas renderizações de relatórios.
 
 ---
@@ -304,20 +300,20 @@ Vous trouverez ci-dessous la documentation détaillée de l'arborescence et des 
 ## 📂 `config/`
 Contient les configurations globales statiques (non dynamiques) du flux de travail.
 *   **`config.yaml`**: Le cœur des options et affinements techniques. Il contrôle des paramètres tels que la taille des K-mers pour SPAdes, les seuils E-value, les modèles de base Medaka et les ressources fixes. Sa modification impacte les détails d'exécution des règles (contrairement aux commutateurs généraux dans le script bash).
+*   **`multiqc_config.yaml`**: Modèle et définitions de disposition visuelle appliqués dans la consolidation du rapport de qualité via MultiQC.
 
 ---
 
-## 📂 `workflow/`
-Le "moteur" et le "cerveau" principal du pipeline. Toute la logique conditionnelle, le routage des dépendances et l'analyse du flux mathématique résident ici.
+## 📂 `pipeline/workflow/`
+Le "moteur" et le "cerveau" principal du pipeline. Toute la logique conditionnelle, le routage des dépendances et l'analyse du flux mathématique résident ici, organisé avec un sous-dossier par type de fichier.
 
 *   **`Snakefile`**: Le fichier d'entrée *maître* pour Snakemake. Il importe le module `functions.py`, agrège les métadonnées des jeux de données et déclenche l'inclusion de tous les autres petits scripts de règles, en plus de définir la portée principale (`rule all`).
-*   **`multiqc_config.yaml`**: Modèle et définitions de disposition visuelle appliqués dans la consolidation du rapport de qualité via MultiQC.
 
-### 📁 `workflow/envs/`
+### 📁 `pipeline/workflow/envs/`
 Définit les capsules logicielles et les dépendances reproductibles, en construisant de petits environnements Conda spécifiques pour chaque étape.
 *   *Exemples*: Contient les fichiers `yaml` pour isoler les bibliothèques pour `spades`, `diamond`, `kraken2`, `palm_annot` et R (`report`, `r_rarefaction`), garantissant l'absence de conflits de versions.
 
-### 📁 `workflow/rules/`
+### 📁 `pipeline/workflow/rules/`
 Fragments de code Snakemake (`.smk`). Ils divisent le projet massif en sous-modules organisés et déclenchés selon les `Toggles` (commutateurs) fournis par l'utilisateur.
 *   **`get_data.smk`**: Téléchargement optimisé SRA via `fasterq-dump`.
 *   **`fastp.smk`**: Nettoyage strict (QC) des adaptateurs de bibliothèques.
@@ -326,18 +322,16 @@ Fragments de code Snakemake (`.smk`). Ils divisent le projet massif en sous-modu
 *   **`darkmatter.smk` / `RVDB.smk`**: Recherche active d'ORF, évaluations structurelles, détection de motifs cachés et alignements HMM viraux.
 *   **`reporting.smk` / `krona.smk`**: Consolidateurs. Ils fusionnent les tableaux bruts pour composer des résumés pour des tableaux de bord interactifs multi-écrans.
 
-### 📁 `workflow/scripts/`
+### 📁 `pipeline/workflow/scripts/`
 Héberge les scripts d'exécution déclenchés directement par les règles Snakemake (sous la balise `script:`).
 *   **`functions.py`**: L'analyseur Python central. Il interprète la nature des entrées, décide dynamiquement de la topologie du graphe de dépendances et calcule la ramification attendue des dossiers de sortie.
 *   **`dm_validate.py` / `palm_annot_run.py`**: Opérations de découpage personnalisées, de regroupement génétique et de validation pour la "matière noire" (dark matter).
+*   **`palm_annot/`**: Héberge les scripts et *Modèles de Markov Cachés* (HMM) de PalmAnnot formés pour classer les domaines structurels RdRp nécessaires dans la "matière noire".
 *   **`Report_Model.Rmd` / `generate_report.R`**: Processus R responsables de l'élaboration du document interactif final (HTML riche et statistique) présenté à l'utilisateur à la fin du pipeline.
 
----
-
-## 📂 `resources/`
-Répertoire de dépôt pour les dépendances externes, les bases de données ou les liens dynamiques et actifs graphiques.
-*   **`diamond/` / `taxonomy/`**: Points d'ancrage pour héberger/pointer vers les gros fichiers de base de données de recherche.
-*   **`palm_annot/`**: Héberge les *Modèles de Markov Cachés* (HMM) formés pour classer les domaines structurels RdRp nécessaires dans la "matière noire".
+### 📁 `pipeline/workflow/resources/`
+Répertoire de dépôt pour les dépendances externes, les bases de données, les liens dynamiques et les actifs graphiques.
+*   **`diamond/` / `kraken2/` / `taxonomy/` / `krona/` / `megan/` / `rvdb/`**: Points d'ancrage pour héberger/pointer vers les gros fichiers de base de données de recherche.
 *   **`logo/`**: Images de base incluses structurellement pour la conception dans les rendus de rapports.
 
 ---
