@@ -59,6 +59,18 @@ set-resources:
     mem_mb: 60000
     threads: 24
     cpus_per_task: 24
+  dedup_rvdb_prot_fasta:
+    mem_mb: 32000
+    threads: 12
+    cpus_per_task: 12
+  linclust_rvdb_prot_fasta:
+    mem_mb: 60000
+    threads: 12
+    cpus_per_task: 12
+  makedb_rvdb_prot_diamond:
+    mem_mb: 32000
+    threads: 12
+    cpus_per_task: 12
   reads_diamond_daa:
     mem_mb: 60000
     threads: 24

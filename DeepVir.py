@@ -525,69 +525,220 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Minimum read length for Nanopore dark matter analysis (default: 500)",
     )
 
-    # Utility flags
+    # Utility & Web Interface flags
     parser.add_argument("-n", "--dry-run", action="store_true", help="Perform Snakemake dry-run only")
-    parser.add_argument("-g", "--gui", action="store_true", help="Launch Desktop GUI")
+    parser.add_argument(
+        "-g", "--gui", "--web", dest="gui", action="store_true",
+        help="Launch DeepVir Web Interface (Shiny for Python, detached job execution)",
+    )
+    parser.add_argument(
+        "--host", default="127.0.0.1",
+        help="Bind address for the Shiny web interface (default: 127.0.0.1; use 0.0.0.0 for remote VM access)",
+    )
+    parser.add_argument(
+        "--port", type=int, default=8765,
+        help="Port for the Shiny web interface (default: 8765; auto-selects next free port if busy)",
+    )
+    parser.add_argument(
+        "--no-browser", action="store_true",
+        help="Do not attempt to open the local web browser automatically when starting the Shiny UI",
+    )
+    parser.add_argument(
+        "--detach", action="store_true",
+        help="Launch this CLI run as a fully detached background job under logs/runs/ and exit immediately",
+    )
+    parser.add_argument(
+        "--legacy-tk-gui", action="store_true",
+        help="Launch the legacy Tkinter desktop GUI (deprecated; requires X11/WSLg)",
+    )
     parser.add_argument("--update-env", action="store_true", help="Update DeepVir Conda environment")
-    parser.add_argument("-v", "--version", action="version", version="DeepVir v2.0 (Universal Python Executor) | 10.2026")
+    parser.add_argument("-v", "--version", action="version", version="DeepVir v2.0 (Universal Python Executor + Shiny Web UI) | 10.2026")
     return parser
 
 
-def launch_gui() -> int:
+def _find_free_port(host: str, preferred_port: int) -> int:
+    """Returns `preferred_port` if free, otherwise probes up to +20 ports and falls back to an OS-assigned port."""
+    import socket
+
+    bind_host = "127.0.0.1" if host in ("0.0.0.0", "::", "") else host
+    for candidate in range(preferred_port, preferred_port + 21):
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            try:
+                s.bind((bind_host, candidate))
+                return candidate
+            except OSError:
+                continue
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind((bind_host, 0))
+        return int(s.getsockname()[1])
+
+
+def launch_web_ui(host: str = "127.0.0.1", port: int = 8765, open_browser: bool = True) -> int:
     """
-    Launches the Tkinter Desktop GUI (`pipeline/gui/deepvir_gui.py`).
-    - If running on Linux/WSL/macOS outside the 'DeepVir' Conda environment (or if
-      `tkinter` is missing from the system Python), automatically initializes Conda
-      and activates 'DeepVir' before launching the GUI.
-    - On Linux/WSL, if Conda installed the headless `tk-noxft` build (which disables
-      TrueType/Xft font scaling and locks Xwayland to a single 6x13 fixed bitmap font),
-      automatically upgrades `tk` to `conda-forge::tk=*=xft_*` once.
+    Launches the lightweight Shiny for Python Web Dashboard (`pipeline/web/app.py`).
+    - Zero X11 / WSLg / desktop VM overhead.
+    - Jobs launched from the UI run detached (`start_new_session=True`), so closing the
+      browser or stopping this web server never interrupts running Snakemake jobs.
+    - On Windows (`windows_wsl`), starts the server inside WSL (where Conda & Snakemake
+      live) and opens the localhost link directly in the native Windows browser!
     """
-    gui_script = PIPELINE_DIR / "gui" / "deepvir_gui.py"
     runtime = detect_runtime_platform()
 
-    tk_xft_guard = (
-        'if [ -n "$CONDA_PREFIX" ] && ls "$CONDA_PREFIX"/conda-meta/tk-*noxft*.json >/dev/null 2>&1; then '
-        'echo "[INFO] Updating Conda Tk from headless noxft to xft for scalable GUI fonts (one-time setup)..."; '
-        'conda install -y -c conda-forge "tk=*=xft_*" fonts-conda-ecosystem; '
-        'fi; '
-    )
+    # On native Windows, run the Shiny server inside WSL so paths/Snakemake/detached PIDs
+    # all execute natively inside Linux while the user opens the link in Windows' browser.
+    if runtime == "windows_wsl":
+        conda_init = get_conda_shell_init()
+        root_posix = to_engine_path(str(ROOT_DIR), runtime)
+        url = f"http://127.0.0.1:{port}"
+        print("=" * 72, flush=True)
+        print(" DeepVir 2.0 | Shiny for Python Web Dashboard (WSL -> Windows Browser)", flush=True)
+        print(f" URL: {url}", flush=True)
+        print(" Tip: After starting a job, you can close the browser or stop this UI.", flush=True)
+        print("=" * 72, flush=True)
+        if open_browser:
+            import threading
+            import webbrowser
 
+            threading.Timer(2.5, lambda: webbrowser.open(url)).start()
+        wsl_cmd = (
+            f'cd "{root_posix}" && {conda_init} '
+            f'python3 "{root_posix}/DeepVir.py" --web --host "{host}" --port {port} --no-browser'
+        )
+        return subprocess.call(["wsl", "bash", "-c", wsl_cmd])
+
+    # Check if shiny + uvicorn are available in the current Python environment
     try:
-        import tkinter  # noqa: F401
-        has_tk = True
+        import shiny  # noqa: F401
+        import uvicorn  # noqa: F401
+        has_shiny = True
     except ImportError:
-        has_tk = False
+        has_shiny = False
 
-    # On Linux/WSL, check if the currently active Conda environment has tk-noxft
-    conda_prefix = os.environ.get("CONDA_PREFIX", "")
-    has_noxft = bool(conda_prefix and list((Path(conda_prefix) / "conda-meta").glob("tk-*noxft*.json")))
+    if not has_shiny:
+        conda_init = get_conda_shell_init()
+        # Avoid infinite recursion if we already tried activating Conda
+        if not os.environ.get("DEEPVIR_CONDA_REEXEC"):
+            env = os.environ.copy()
+            env["DEEPVIR_CONDA_REEXEC"] = "1"
+            no_br_flag = "--no-browser" if not open_browser else ""
+            bash_cmd = (
+                f'cd "{ROOT_DIR}" && {conda_init} '
+                f'python3 "{ROOT_DIR}/DeepVir.py" --web --host "{host}" --port {port} {no_br_flag}'
+            )
+            return subprocess.call(["bash", "-c", bash_cmd], env=env)
 
-    # Fast path: If current Python already has working Tkinter with scalable vector fonts, launch instantly
-    if has_tk and not has_noxft:
-        return subprocess.call([sys.executable, str(gui_script)])
+        print("[ERROR] 'shiny' and/or 'uvicorn' are not installed in the active Python environment.", flush=True)
+        print("        Install them once inside the 'DeepVir' Conda environment with:", flush=True)
+        print("          conda install -y -c conda-forge shiny uvicorn", flush=True)
+        print("        or via pip:", flush=True)
+        print("          pip install shiny uvicorn", flush=True)
+        return 1
 
+    import socket
+    import threading
+    import webbrowser
+
+    actual_port = _find_free_port(host, port)
+    display_host = "127.0.0.1" if host in ("0.0.0.0", "::", "") else host
+    local_url = f"http://{display_host}:{actual_port}"
+    user = os.environ.get("USER") or getpass.getuser() or "user"
+    hostname = socket.gethostname()
+
+    print("=" * 74, flush=True)
+    print(" DeepVir 2.0 | Shiny for Python Web Dashboard", flush=True)
+    print(f" Local URL      : {local_url}", flush=True)
+    if host == "0.0.0.0":
+        print(f" Network URL    : http://{hostname}:{actual_port}", flush=True)
+    print(f" Remote VM/HPC  : ssh -L {actual_port}:127.0.0.1:{actual_port} {user}@{hostname}", flush=True)
+    print(" Detached Jobs  : Closing your browser or stopping this server (Ctrl+C)", flush=True)
+    print("                  will NOT stop running Snakemake pipelines.", flush=True)
+    print("=" * 74, flush=True)
+
+    # Open local browser only when requested and not in a headless SSH session
+    is_headless_ssh = bool(os.environ.get("SSH_CONNECTION") or os.environ.get("SSH_TTY"))
+    is_wsl = bool(
+        os.environ.get("WSL_DISTRO_NAME")
+        or os.environ.get("WSL_INTEROP")
+        or ("microsoft" in platform.uname().release.lower())
+    )
+    if open_browser and not is_headless_ssh:
+        def _open_url():
+            if is_wsl:
+                try:
+                    subprocess.Popen(
+                        ["cmd.exe", "/c", "start", "", local_url],
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                    )
+                    return
+                except Exception:
+                    pass
+            webbrowser.open(local_url)
+
+        threading.Timer(1.5, _open_url).start()
+
+    if str(ROOT_DIR) not in sys.path:
+        sys.path.insert(0, str(ROOT_DIR))
+
+    import uvicorn
+
+    uvicorn.run(
+        "pipeline.web.app:app",
+        host=host,
+        port=actual_port,
+        log_level="warning",
+        app_dir=str(ROOT_DIR),
+    )
+    return 0
+
+
+def launch_legacy_tk_gui() -> int:
+    """Launches the legacy Tkinter Desktop GUI (`pipeline/gui/deepvir_gui.py`)."""
+    gui_script = PIPELINE_DIR / "gui" / "deepvir_gui.py"
+    runtime = detect_runtime_platform()
     if runtime == "windows_wsl":
         conda_init = get_conda_shell_init()
         gui_posix = to_engine_path(str(gui_script), runtime)
-        return subprocess.call(["wsl", "bash", "-c", f'{conda_init} {tk_xft_guard} python3 "{gui_posix}"'])
-
-    # Fallback for Linux/WSL/macOS if Tkinter is missing or has headless tk-noxft
-    conda_init = get_conda_shell_init()
-    gui_posix = to_engine_path(str(gui_script), runtime)
-    return subprocess.call(["bash", "-c", f'{conda_init} {tk_xft_guard} python3 "{gui_posix}"'])
+        return subprocess.call(["wsl", "bash", "-c", f'{conda_init} python3 "{gui_posix}"'])
+    return subprocess.call([sys.executable, str(gui_script)])
 
 
 def main() -> int:
     parser = build_arg_parser()
-    # If launched with no arguments at all, open the GUI automatically for 1-click convenience
+    # If launched with no arguments at all, open the Shiny Web UI automatically
     if len(sys.argv) == 1:
-        return launch_gui()
+        return launch_web_ui()
 
     args = parser.parse_args()
 
+    if args.legacy_tk_gui:
+        return launch_legacy_tk_gui()
+
     if args.gui:
-        return launch_gui()
+        return launch_web_ui(host=args.host, port=args.port, open_browser=not args.no_browser)
+
+    if args.detach:
+        if str(ROOT_DIR) not in sys.path:
+            sys.path.insert(0, str(ROOT_DIR))
+        from pipeline.web.job_manager import launch_detached_job
+
+        forwarded = [a for a in sys.argv[1:] if a != "--detach"]
+        meta = launch_detached_job(
+            ["DeepVir.py"] + forwarded,
+            dry_run=args.dry_run,
+            profile=args.profile,
+            output_dir=args.output,
+            label=f"CLI Detached ({args.profile})",
+        )
+        print("=" * 72, flush=True)
+        print(f" [OK] DeepVir detached job launched!", flush=True)
+        print(f"      Run ID   : {meta['run_id']}", flush=True)
+        print(f"      PID      : {meta['pid']}", flush=True)
+        print(f"      Log file : {meta['log_file']}", flush=True)
+        print(f"      Monitor  : python3 DeepVir.py --gui  (Tab 3: Detached Jobs)", flush=True)
+        print("=" * 72, flush=True)
+        return 0
 
     runtime = detect_runtime_platform()
     LOGS_DIR.mkdir(parents=True, exist_ok=True)
@@ -654,18 +805,21 @@ def main() -> int:
     job_id = os.environ.get("SLURM_JOB_ID", "local")
     shadow_dir = f"{temp_dir}/deepvir_shadow/{job_id}"
 
-    # Persistent Conda prefix: never store inside volatile /tmp unless explicitly requested,
-    # because /tmp is wiped on every WSL shutdown or Linux reboot!
+    # Persistent Conda prefix:
+    # - On local/VM/WSL profiles, always keep environments in ~/.deepvir_conda (native fast FS)
+    #   unless --conda-prefix is explicitly provided, so changing --temp-dir never rebuilds Conda envs.
+    # - On Slurm/cluster profiles, use shared scratch (<temp_dir>/deepvir_conda) when temp_dir is not /tmp.
+    is_cluster_profile = ("slurm" in args.profile.lower() or "cluster" in args.profile.lower())
     if args.conda_prefix.strip():
         conda_dir = to_engine_path(args.conda_prefix.strip(), runtime)
-    elif temp_dir.startswith("/tmp"):
+    elif is_cluster_profile and not temp_dir.startswith("/tmp"):
+        conda_dir = f"{temp_dir}/deepvir_conda"
+    else:
         if runtime == "windows_wsl":
             conda_dir = f"/home/{user}/.deepvir_conda"
         else:
             home_posix = to_engine_path(str(Path.home()), runtime)
             conda_dir = f"{home_posix}/.deepvir_conda"
-    else:
-        conda_dir = f"{temp_dir}/deepvir_conda"
 
     if runtime == "windows_wsl":
         subprocess.run(["wsl", "mkdir", "-p", snakemake_workdir, shadow_dir, conda_dir, logs_posix], check=False)

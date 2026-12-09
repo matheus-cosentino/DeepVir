@@ -15,9 +15,9 @@
 #                         version: 1.0  |  09.2026                              #
 ###################################################################################
 
-#########################################################################
-# --- Default DIAMOND DB (RVDB protein FASTA): download > unpack > cd-hit > makedb --- #
-#########################################################################
+#######################################################################################
+# --- Default DIAMOND DB (RVDB protein FASTA): download > dedup > linclust > makedb --- #
+#######################################################################################
 # Runs on first use only, when no external/pre-existing DIAMOND DB is present
 # in resources/diamond/. RVDB headers: >acc|p_bank|p_acc|n_bank|n_acc|descr[sp]
 
@@ -38,6 +38,7 @@ rule download_rvdb_prot_fasta:
     """
     mkdir -p "$(dirname "{log}")"
     exec > "{log}" 2>&1
+    set -euo pipefail
     if [ -L "{params.db_dir}" ] || [ -f "{params.db_dir}" ]; then
         if [ ! -d "{params.db_dir}" ]; then
             echo "[INFO] Removing broken symlink or file at {params.db_dir}..."
@@ -55,57 +56,106 @@ rule download_rvdb_prot_fasta:
     echo "[INFO] Download complete: {output.xz}"
     """
 
-rule unpack_rvdb_prot_fasta:
-  """Step 2/4: decompress the RVDB protein FASTA (.xz -> .fasta)."""
+rule dedup_rvdb_prot_fasta:
+  """Step 2/4: stream-decompress and remove 100% identical protein sequences with low RAM using seqkit."""
   input:
     xz = rules.download_rvdb_prot_fasta.output.xz
   output:
-    fasta = temp(os.path.join(RESOURCES_DIR, "diamond", "U-RVDBv32.0-prot.fasta"))
+    fasta = temp(os.path.join(RESOURCES_DIR, "diamond", "U-RVDBv32.0-prot_dedup100.fasta"))
   log:
-    os.path.join(LOG_DIR, "workflow", "unpack_rvdb_prot_fasta.log")
+    os.path.join(LOG_DIR, "workflow", "dedup_rvdb_prot_fasta.log")
   benchmark:
-    os.path.join(OUT_DIR, "benchmarks", "unpack_rvdb_prot_fasta", "unpack_rvdb_prot_fasta.tsv")
+    os.path.join(OUT_DIR, "benchmarks", "dedup_rvdb_prot_fasta", "dedup_rvdb_prot_fasta.tsv")
   conda:
-    DOWNLOAD
+    DIAMOND
   shell:
     """
     mkdir -p "$(dirname "{log}")"
     exec > "{log}" 2>&1
-    echo "[INFO] Decompressing {input.xz}..."
-    xz -dc "{input.xz}" > "{output.fasta}"
-    echo "[INFO] Unpacked FASTA: {output.fasta}"
+    set -euo pipefail
+    echo "[INFO] Streaming {input.xz} through seqkit rmdup (100% identical protein deduplication)..."
+    if command -v xz >/dev/null 2>&1; then
+        xz -dc "{input.xz}" | seqkit rmdup -s -P -t protein -j {resources.threads} -o "{output.fasta}"
+    else
+        seqkit rmdup -s -P -t protein -j {resources.threads} "{input.xz}" -o "{output.fasta}"
+    fi
+    if [ ! -s "{output.fasta}" ]; then
+        echo "[ERROR] Deduplicated FASTA is empty: {output.fasta}"
+        exit 1
+    fi
+    echo "[INFO] Exact deduplication complete: {output.fasta}"
     """
 
-rule cd_hit_rvdb_prot_fasta:
-  """Step 3/4: cluster RVDB protein FASTA at 90% identity using cd-hit to reduce redundancy."""
+rule linclust_rvdb_prot_fasta:
+  """Step 3/4: cluster deduplicated RVDB proteins at 90% approximate identity using DIAMOND linclust."""
   input:
-    fasta = rules.unpack_rvdb_prot_fasta.output.fasta
+    fasta = rules.dedup_rvdb_prot_fasta.output.fasta
   output:
     fasta = temp(os.path.join(RESOURCES_DIR, "diamond", "U-RVDBv32.0-prot_nr90.fasta")),
-    clstr = temp(os.path.join(RESOURCES_DIR, "diamond", "U-RVDBv32.0-prot_nr90.fasta.clstr"))
+    clstr = temp(os.path.join(RESOURCES_DIR, "diamond", "U-RVDBv32.0-prot_nr90.tsv"))
   params:
-    c = 0.90,      # 90% sequence identity threshold
-#    aS = 0.90,     # alignment coverage for the shorter sequence
-    d = 0          # keep full fasta header description (>acc|p_bank|p_acc|n_bank|n_acc|descr[sp])
+    approx_id = 90,      # 90% approximate sequence identity threshold
+    member_cover = 80    # 80% minimum coverage of cluster member sequence
   log:
-    os.path.join(LOG_DIR, "workflow", "cd_hit_rvdb_prot_fasta.log")
+    os.path.join(LOG_DIR, "workflow", "linclust_rvdb_prot_fasta.log")
   benchmark:
-    os.path.join(OUT_DIR, "benchmarks", "cd_hit_rvdb_prot_fasta", "cd_hit_rvdb_prot_fasta.tsv")
+    os.path.join(OUT_DIR, "benchmarks", "linclust_rvdb_prot_fasta", "linclust_rvdb_prot_fasta.tsv")
   conda:
-    PALM
+    DIAMOND
   shell:
     """
     mkdir -p "$(dirname "{log}")"
     exec > "{log}" 2>&1
-    echo "[INFO] Running cd-hit on {input.fasta} (identity: {params.c})..."
-    cd-hit -i "{input.fasta}" -o "{output.fasta}" -c {params.c} -M {resources.mem_mb} -d {params.d} -T {resources.threads}
+    set -euo pipefail
+
+    DIAMOND_TMP="${{TMPDIR:-${{SNAKEMAKE_SHADOW_DIR:-/tmp}}}}/rvdb_linclust_$$"
+    mkdir -p "$DIAMOND_TMP"
+    trap 'rm -rf "$DIAMOND_TMP"' EXIT
+
+    # Use ~75% of allocated job RAM as DIAMOND's soft memory cap (minimum 4G)
+    MEM_LIMIT_G=$(( {resources.mem_mb} * 3 / 4000 ))
+    if [ "$MEM_LIMIT_G" -lt 4 ]; then
+        MEM_LIMIT_G=4
+    fi
+
+    echo "[INFO] Running diamond linclust on {input.fasta} (approx-id: {params.approx_id}, member-cover: {params.member_cover}, -M ${{MEM_LIMIT_G}}G, threads: {resources.threads})..."
+    echo "[INFO] Temporary directory: $DIAMOND_TMP"
+    diamond --version
+
+    diamond linclust \
+      -d "{input.fasta}" \
+      -o "{output.clstr}" \
+      --approx-id {params.approx_id} \
+      --member-cover {params.member_cover} \
+      -M "${{MEM_LIMIT_G}}G" \
+      --threads {resources.threads} \
+      --tmpdir "$DIAMOND_TMP"
+
+    REP_IDS="$DIAMOND_TMP/rep_ids.txt"
+    echo "[INFO] Extracting unique representative IDs..."
+    LC_ALL=C cut -f1 "{output.clstr}" \
+      | LC_ALL=C sort -u -S 2G -T "$DIAMOND_TMP" \
+      > "$REP_IDS"
+
+    N_REPS=$(wc -l < "$REP_IDS")
+    echo "[INFO] Unique cluster representatives: $N_REPS"
+
+    echo "[INFO] Fetching representative sequences with seqkit grep..."
+    seqkit grep -t protein -j {resources.threads} -f "$REP_IDS" "{input.fasta}" -o "{output.fasta}"
+
+    N_EXTRACTED=$(grep -c '^>' "{output.fasta}" || true)
+    echo "[INFO] Extracted representative sequences: $N_EXTRACTED"
+    if [ "$N_EXTRACTED" -eq 0 ]; then
+        echo "[ERROR] No representative sequences extracted into {output.fasta}"
+        exit 1
+    fi
     echo "[INFO] Redundancy reduction complete: {output.fasta}"
     """
 
 rule makedb_rvdb_prot_diamond:
   """Step 4/4: build the default DIAMOND database (rvdb_prot.dmnd) from non-redundant FASTA."""
   input:
-    fasta = rules.cd_hit_rvdb_prot_fasta.output.fasta
+    fasta = rules.linclust_rvdb_prot_fasta.output.fasta
   output:
     dmnd = os.path.join(RESOURCES_DIR, "diamond", "rvdb_prot.dmnd")
   params:
@@ -120,8 +170,9 @@ rule makedb_rvdb_prot_diamond:
     """
     mkdir -p "$(dirname "{log}")"
     exec > "{log}" 2>&1
+    set -euo pipefail
     echo "[INFO] Building default DIAMOND database: {output.dmnd}"
-    diamond makedb --in "{input.fasta}" -d "{params.db_prefix}" --threads {threads}
+    diamond makedb --in "{input.fasta}" -d "{params.db_prefix}" --threads {resources.threads}
     echo "[INFO] Default RVDB protein DIAMOND database ready at {output.dmnd}"
     """
 

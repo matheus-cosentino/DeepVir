@@ -25,26 +25,17 @@ db/
 databases/
 **/databases/
 
-# Resource database directories (both in root and pipeline/)
-resources/diamond/
-resources/kraken2/
-resources/taxonomy/
-resources/krona/
-resources/rvdb/
-resources/megan/
-resources/host/
-resources/basta_db/
-resources/database/
-
-pipeline/resources/diamond/
-pipeline/resources/kraken2/
-pipeline/resources/taxonomy/
-pipeline/resources/krona/
-pipeline/resources/rvdb/
-pipeline/resources/megan/
-pipeline/resources/host/
-pipeline/resources/basta_db/
-pipeline/resources/database/
+# Resource database directories (root, pipeline/, legacy workflow/, or any nested path)
+workflow/resources/
+**/resources/diamond/
+**/resources/kraken2/
+**/resources/taxonomy/
+**/resources/krona/
+**/resources/rvdb/
+**/resources/megan/
+**/resources/host/
+**/resources/basta_db/
+**/resources/database/
 
 # Database file formats & index patterns
 *.dmnd
@@ -72,12 +63,23 @@ prot.accession2taxid.gz
 megan-map*
 U-RVDB*
 
-# BWA index files and genome downloads
+# BWA index files, host genomes, and large raw/alignment formats
 *.bwt
 *.pac
 *.sa
 *.amb
 *.ann
+*_genomic.fna
+*_dataset.zip
+*.fna
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.bam
+*.bai
+*.sam
+*.daa
 
 # Krona database indexes
 accession2taxid.sorted
@@ -96,9 +98,15 @@ taxonomy.tab
 **/.snakemake/
 .snakemake-workflow.yaml
 
-# Conda runtime cache & temporary environments
+# Conda runtime cache, scratch & temporary environments
 .deepvir_conda/
-~/.deepvir_conda/
+**/.deepvir_conda/
+deepvir_conda/
+**/deepvir_conda/
+deepvir_shadow/
+**/deepvir_shadow/
+tmp_scratch/
+**/tmp_scratch/
 
 # Paper & Test folders
 paper/

@@ -41,9 +41,10 @@ DeepVir/
 ├── DeepVir_gui.bat             # 1-Click Desktop Launcher for Windows (with WSL fallback)
 ├── DeepVir_gui.command         # 1-Click Desktop Launcher for macOS (Finder)
 ├── DeepVir_gui.sh              # 1-Click Desktop Launcher for Linux / WSL
-├── pipeline/                   # 1. Pipeline Backend & GUI Engine
+├── pipeline/                   # 1. Pipeline Backend & Shiny Web UI Engine
 │   ├── config/                 # Global workflow parameters (config.yaml)
-│   ├── gui/                    # Interactive Tkinter Desktop Dashboard (deepvir_gui.py)
+│   ├── web/                    # Shiny for Python Web Dashboard & Detached Job Manager
+│   ├── gui/                    # Legacy Tkinter Desktop GUI (optional via --legacy-tk-gui)
 │   ├── profiles/               # Snakemake execution profiles (local, profile_slurm)
 │   ├── resources/              # Databases, HMM models (PalmAnnot), and logos
 │   └── workflow/               # Snakemake Snakefile, modular rules (.smk), Conda envs & scripts
@@ -98,16 +99,18 @@ git clone https://github.com/matheus-cosentino/DeepVir.git
 cd DeepVir
 ```
 
-### 2. Launch the Interactive Desktop GUI (1-Click or Python)
+### 2. Launch the Interactive Web Dashboard (Shiny for Python — 1-Click or CLI)
 
-- **Windows**: Double-click **`DeepVir_gui.bat`**
+- **Windows (WSL2, zero WSLg)**: Double-click **`DeepVir_gui.bat`**
 - **macOS**: Double-click **`DeepVir_gui.command`**
-- **Linux**: Run **`./DeepVir_gui.sh`**
+- **Linux / VM / HPC**: Run **`./DeepVir_gui.sh`**
 - **Any OS via Python**:
   ```bash
-  python DeepVir.py --gui
+  python3 DeepVir.py --web
+  # Remote VM / HPC (access via SSH tunnel: ssh -L 8765:127.0.0.1:8765 user@host):
+  python3 DeepVir.py --web --host 127.0.0.1 --port 8765 --no-browser
   ```
-  *(Note: Running `python DeepVir.py` with no arguments also launches the Desktop GUI automatically.)*
+  *(Note: Running `python3 DeepVir.py` with no arguments also launches the Shiny Web Dashboard automatically. Jobs run completely detached, so you can close the browser or shut down the UI after launching.)*
 
 ### 3. Command-Line Interface (CLI) Usage
 
@@ -168,7 +171,8 @@ Analysis Module Toggles:
 To make it easier to navigate, all documentation is available in [`docs/`](docs/):
 
 - **[Local Usage & 1st Time Setup](docs/local_use.md)**: Start here! Learn how to install Conda, prepare lightweight test databases, and run DeepVir locally with Python.
-- **[Desktop GUI Guide (Python)](docs/desktop_gui.md)**: Complete walkthrough of the interactive graphical interface, 1-click launchers, real-time console, and HTML report viewers.
+- **[Web Dashboard Guide (Shiny for Python)](docs/web_gui.md)**: Setup, remote VM/HPC SSH tunneling, detached background job execution, and shutting down the UI while Snakemake continues.
+- **[Desktop GUI Guide (Legacy Tkinter)](docs/desktop_gui.md)**: Reference for the legacy desktop interface (`--legacy-tk-gui`).
 - **[Full Databases Setup](docs/full_databases_setup.md)**: Instructions on how to download and format full production databases for Kraken2 and DIAMOND (NR).
 - **[HPC (Slurm) Usage Guide](docs/hpc_use.md)**: Instructions for running the pipeline on an HPC cluster using `python3 DeepVir.py --profile profile_slurm`.
 - **[Advanced Configuration Tutorial](docs/advanced_tutorial.md)**: Practical guidance on `fastp` tuning, assembler selection, SPAdes settings, and long-read assembly parameters.

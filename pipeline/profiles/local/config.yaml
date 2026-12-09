@@ -25,6 +25,15 @@ default-resources:
 # --- 3. Specific Rule Resources  --- #
 #######################################
 set-resources:
+  dedup_rvdb_prot_fasta:
+    mem_mb: 12000
+    threads: 4
+  linclust_rvdb_prot_fasta:
+    mem_mb: 12000
+    threads: 4
+  makedb_rvdb_prot_diamond:
+    mem_mb: 12000
+    threads: 4
   bwa_index_host:
     mem_mb: 12000
     threads: 6

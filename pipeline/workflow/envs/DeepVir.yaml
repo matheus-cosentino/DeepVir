@@ -10,8 +10,8 @@ dependencies:
   - entrez-direct=24.0
   - snakemake-executor-plugin-slurm=2.0.0
   - python=3.13
-  - tk=*=xft_*          # Xft/FreeType build required for scalable anti-aliased fonts in Desktop GUI
-  - fonts-conda-ecosystem
+  - shiny>=1.2.0        # Lightweight Shiny for Python web interface (zero X11/WSLg overhead)
+  - uvicorn             # ASGI web server for DeepVir Shiny dashboard
   - pandas=2.3.2
   - biopython=1.86
   - graphviz=14.1.2

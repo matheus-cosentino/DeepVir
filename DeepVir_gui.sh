@@ -1,13 +1,13 @@
 #!/bin/bash
 #########################################################################
-# DeepVir_gui.sh - DeepVir 2.0 1-Click Launcher for Linux & WSL         #
-# Auto-detects Conda/Miniforge or System Python 3 on any machine        #
+# DeepVir_gui.sh - DeepVir 2.0 Web UI Launcher (Shiny for Python)       #
+# Zero X11/WSLg overhead — prints a URL and supports detached jobs      #
 #########################################################################
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
-# 1. Source Conda if available on Linux / WSL / macOS
+# 1. Source Conda if available on Linux / WSL / macOS / HPC
 for _conda_sh in \
     "$HOME/miniforge3/etc/profile.d/conda.sh" \
     "$HOME/mambaforge/etc/profile.d/conda.sh" \
@@ -21,17 +21,19 @@ for _conda_sh in \
     fi
 done
 
-# 2. If active Conda env has headless tk-noxft (which locks X11 fonts to 6x13 fixed), upgrade to tk-xft once
-if [ -n "$CONDA_PREFIX" ] && ls "$CONDA_PREFIX"/conda-meta/tk-*noxft*.json >/dev/null 2>&1; then
-    echo "[INFO] Updating Conda Tk from headless 'noxft' to 'xft' for scalable GUI fonts (one-time setup)..."
-    conda install -y -c conda-forge "tk=*=xft_*" fonts-conda-ecosystem
-fi
-
-# 3. Launch Universal Python Executor in GUI mode
+# 2. Ensure Shiny for Python & Uvicorn are available (auto-install once if missing)
 if command -v python3 &>/dev/null; then
-    exec python3 "$SCRIPT_DIR/DeepVir.py" --gui "$@"
+    if ! python3 -c "import shiny, uvicorn" 2>/dev/null; then
+        echo "[INFO] Installing Shiny for Python (shiny + uvicorn) in current environment..."
+        if command -v conda &>/dev/null && [ -n "$CONDA_PREFIX" ]; then
+            conda install -y -c conda-forge shiny uvicorn || python3 -m pip install shiny uvicorn
+        else
+            python3 -m pip install shiny uvicorn
+        fi
+    fi
+    exec python3 "$SCRIPT_DIR/DeepVir.py" --web "$@"
 elif command -v python &>/dev/null; then
-    exec python "$SCRIPT_DIR/DeepVir.py" --gui "$@"
+    exec python "$SCRIPT_DIR/DeepVir.py" --web "$@"
 else
     echo "[ERROR] Python 3 was not found in PATH!"
     exit 1
